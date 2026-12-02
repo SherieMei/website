@@ -1703,3 +1703,64 @@ body {
   translate: 0 -3px;
   scale: 1.025;
 }
+
+/* =========================================
+   SHE — LOGOUT BUTTON
+========================================= */
+
+.monet-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 10px 17px;
+  margin-left: 16px;
+
+  border: 1px solid rgba(93, 165, 166, 0.3);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.55);
+  color: #397d7d;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: 0 5px 18px rgba(75, 145, 145, 0.08);
+  transition: all 0.3s ease;
+}
+
+.monet-logout:hover {
+  background: #78bfc0;
+  color: white;
+  border-color: #78bfc0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(75, 145, 145, 0.2);
+}
+
+.logout-arrow {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.monet-logout:hover .logout-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 768px) {
+  .monet-header {
+    flex-wrap: wrap;
+  }
+
+  .monet-logout {
+    margin-left: auto;
+    padding: 9px 13px;
+    font-size: 10px;
+  }
+}

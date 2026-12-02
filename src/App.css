@@ -2137,3 +2137,39 @@ small,
 .btn-secondary {
   color: #244B38;
 }
+
+/* Speaker button */
+.sound-toggle {
+  position: absolute;
+  top: 25px;
+  right: 28px;
+  z-index: 20;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sound-toggle:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+  .sound-toggle {
+    top: 15px;
+    right: 15px;
+    width: 42px;
+    height: 42px;
+  }
+}

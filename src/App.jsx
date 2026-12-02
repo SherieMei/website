@@ -1,16 +1,22 @@
+
 import { useState, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
+
 import "./App.css";
 import "./MonetTheme.css";
 import "./Garden.css";
+
 import Garden from "./Garden";
 import LotusCursor from "./LotusCursor";
 import ThreeDScene from "./ThreeDScene";
 import PondEnvironment from "./PondEnvironment";
-
+import Login from "./Login";
 
 const panels = {
-  garden: { number: "05" },
+  garden: {
+    number: "05",
+  },
+
   discover: {
     number: "01",
     eyebrow: "THE SHE EXPERIENCE",
@@ -21,23 +27,27 @@ const panels = {
       {
         number: "01",
         title: "Create",
-        description: "Turn your thoughts, imagination, and ideas into something uniquely yours.",
+        description:
+          "Turn your thoughts, imagination, and ideas into something uniquely yours.",
         symbol: "✳",
       },
       {
         number: "02",
         title: "Explore",
-        description: "Wander through new experiences, discover inspiration, and see things differently.",
+        description:
+          "Wander through new experiences, discover inspiration, and see things differently.",
         symbol: "✧",
       },
       {
         number: "03",
         title: "Imagine",
-        description: "Let your creativity grow without limits. There is always room for something new.",
+        description:
+          "Let your creativity grow without limits. There is always room for something new.",
         symbol: "♡",
       },
     ],
   },
+
   about: {
     number: "02",
     eyebrow: "GET TO KNOW US",
@@ -47,6 +57,7 @@ const panels = {
     extra:
       "Take your time, explore around, and make this little corner of the internet your own.",
   },
+
   contact: {
     number: "03",
     eyebrow: "THE NEXT LITTLE THING",
@@ -54,7 +65,8 @@ const panels = {
     description:
       "Every idea starts somewhere. Let's make room for something wonderful.",
   },
-    office: {
+
+  office: {
     number: "04",
     eyebrow: "YOUR CREATIVE WORKSPACE",
     title: "A space to make things happen.",
@@ -67,85 +79,184 @@ function App() {
   const [activePanel, setActivePanel] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // LOGIN STATE
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => localStorage.getItem("she-authenticated") === "true"
+  );
+
+  // LOGIN FUNCTION
+  const handleLogin = () => {
+    localStorage.setItem("she-authenticated", "true");
+    setIsAuthenticated(true);
+  };
+
+  // LOGOUT FUNCTION
+  const handleLogout = () => {
+    localStorage.removeItem("she-authenticated");
+    setIsAuthenticated(false);
+    setActivePanel("home");
+    setMenuOpen(false);
+  };
+
+  // NAVIGATION FUNCTION
   const navigate = (panel) => {
     setActivePanel(panel);
     setMenuOpen(false);
   };
 
+  // GARDEN SCROLL SETTINGS
   useLayoutEffect(() => {
     if (activePanel !== "garden") return;
+
     const html = document.documentElement;
     const body = document.body;
-    const saved = [html, body].map(el => ({ el, values: ["overflow-y", "height", "max-height", "position", "touch-action"].map(key => [key, el.style.getPropertyValue(key), el.style.getPropertyPriority(key)]) }));
+
+    const saved = [html, body].map((el) => ({
+      el,
+      values: [
+        "overflow-y",
+        "height",
+        "max-height",
+        "position",
+        "touch-action",
+      ].map((key) => [
+        key,
+        el.style.getPropertyValue(key),
+        el.style.getPropertyPriority(key),
+      ]),
+    }));
+
     for (const { el } of saved) {
-      for (const [key, value] of Object.entries({"overflow-y":"auto", "height":"auto", "max-height":"none", "position":"static", "touch-action":"auto"})) el.style.setProperty(key,value,"important");
+      const settings = {
+        "overflow-y": "auto",
+        height: "auto",
+        "max-height": "none",
+        position: "static",
+        "touch-action": "auto",
+      };
+
+      for (const [key, value] of Object.entries(settings)) {
+        el.style.setProperty(key, value, "important");
+      }
     }
+
     html.classList.add("she-garden-open");
     window.scrollTo(0, 0);
+
     return () => {
       html.classList.remove("she-garden-open");
-      for (const {el, values} of saved) for (const [key, value, priority] of values) { if(value) el.style.setProperty(key,value,priority); else el.style.removeProperty(key); }
+
+      for (const { el, values } of saved) {
+        for (const [key, value, priority] of values) {
+          if (value) {
+            el.style.setProperty(key, value, priority);
+          } else {
+            el.style.removeProperty(key);
+          }
+        }
+      }
+
       window.scrollTo(0, 0);
     };
   }, [activePanel]);
 
-  const siteHeader = (
-    <header className="monet-header">
-        <button
-          className="monet-logo"
-          onClick={() => navigate("home")}
-          aria-label="Go to home"
-        >
-          SHE<span>.</span>
-        </button>
-
-        <span className="header-caption">THE FLOATING GARDEN</span>
-
-        <button
-          className="menu-toggle monet-menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? "✕" : "☰"}
-        </button>
-
-        <nav className={`monet-nav ${menuOpen ? "nav-open" : ""}`}>
-          {[
-  ["home", "Home"],
-  ["discover", "Discover"],
-  ["about", "Our Space"],
-  ["office", "Office"],
-  ["garden", "My Garden"],
-  ["contact", "Connect"],
-].map(([panel, label]) => (
-            <button
-              key={panel}
-              className={activePanel === panel ? "nav-active" : ""}
-              onClick={() => navigate(panel)}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-      </header>
-  );
-
-  if (activePanel === "garden") {
-    return createPortal(
-      <div id="she-garden-v3" className="website monet-site she-garden-page">
-        <PondEnvironment />
-        {siteHeader}
-        <main className="garden-page-main"><Garden /></main>
-        <footer className="garden-page-footer"><span>© 2026 SHE. MADE WITH IMAGINATION.</span><button onClick={() => navigate("home")}>BACK TO HOME ↑</button></footer>
-      </div>, document.body
+  // SHOW LOGIN PAGE WHEN NOT AUTHENTICATED
+  if (!isAuthenticated) {
+    return (
+      <>
+        <LotusCursor />
+        <Login onLogin={handleLogin} />
+      </>
     );
   }
 
+  // WEBSITE HEADER
+  const siteHeader = (
+    <header className="monet-header">
+      <button
+        className="monet-logo"
+        onClick={() => navigate("home")}
+        aria-label="Go to home"
+      >
+        SHE<span>.</span>
+      </button>
+
+      <span className="header-caption">
+        THE FLOATING GARDEN
+      </span>
+
+      <button
+        className="menu-toggle monet-menu-toggle"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle navigation"
+        aria-expanded={menuOpen}
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
+
+      <nav className={`monet-nav ${menuOpen ? "nav-open" : ""}`}>
+        {[
+          ["home", "Home"],
+          ["discover", "Discover"],
+          ["about", "Our Space"],
+          ["office", "Office"],
+          ["garden", "My Garden"],
+          ["contact", "Connect"],
+        ].map(([panel, label]) => (
+          <button
+            key={panel}
+            className={activePanel === panel ? "nav-active" : ""}
+            onClick={() => navigate(panel)}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      {/* LOGOUT BUTTON */}
+      <button
+        className="monet-logout"
+        onClick={handleLogout}
+        type="button"
+      >
+        <span>Log out</span>
+        <span className="logout-arrow">↗</span>
+      </button>
+    </header>
+  );
+
+  // MY GARDEN PAGE
+  if (activePanel === "garden") {
+    return createPortal(
+      <div
+        id="she-garden-v3"
+        className="website monet-site she-garden-page"
+      >
+        <PondEnvironment />
+
+        {siteHeader}
+
+        <main className="garden-page-main">
+          <Garden />
+        </main>
+
+        <footer className="garden-page-footer">
+          <span>© 2026 SHE. MADE WITH IMAGINATION.</span>
+
+          <button onClick={() => navigate("home")}>
+            BACK TO HOME ↑
+          </button>
+        </footer>
+      </div>,
+      document.body
+    );
+  }
+
+  // MAIN WEBSITE
   return (
     <div className="website monet-site">
-  <PondEnvironment />
-  <LotusCursor />
+      <PondEnvironment />
+      <LotusCursor />
 
       {/* NAVIGATION */}
       {siteHeader}
@@ -153,11 +264,16 @@ function App() {
       {/* MAIN SCENE */}
       <main className="monet-stage">
         <div className="scene-counter">
-          <span>{activePanel === "home" ? "00" : panels[activePanel].number}</span>
+          <span>
+            {activePanel === "home"
+              ? "00"
+              : panels[activePanel].number}
+          </span>
           <i />
           THE SHE EXPERIENCE
         </div>
 
+        {/* HOME PAGE */}
         {activePanel === "home" && (
           <section className="home-scene scene-enter">
             <div className="home-copy">
@@ -166,7 +282,9 @@ function App() {
                 A LITTLE SPACE TO CREATE
               </div>
 
-              <p className="hero-label">WELCOME TO SHE</p>
+              <p className="hero-label">
+                WELCOME TO SHE
+              </p>
 
               <h1>
                 A world of
@@ -197,12 +315,14 @@ function App() {
               </div>
 
               <div className="hero-bottom-note">
-                CREATIVITY <span>✧</span> IMAGINATION <span>✧</span> EXPLORATION
+                CREATIVITY <span>✧</span> IMAGINATION{" "}
+                <span>✧</span> EXPLORATION
               </div>
             </div>
 
             <div className="home-art">
               <div className="lotus-aura" />
+
               <div className="lotus-frame">
                 <ThreeDScene />
               </div>
@@ -215,34 +335,55 @@ function App() {
                 A universe of possibilities
               </div>
 
-              <span className="floating-petal petal-one">✿</span>
-              <span className="floating-petal petal-two">✧</span>
+              <span className="floating-petal petal-one">
+                ✿
+              </span>
+
+              <span className="floating-petal petal-two">
+                ✧
+              </span>
             </div>
           </section>
         )}
 
+        {/* OTHER CONTENT PAGES */}
         {activePanel !== "home" && (
-          <section className="content-scene scene-enter" key={activePanel}>
+          <section
+            className="content-scene scene-enter"
+            key={activePanel}
+          >
+            {/* DISCOVER */}
             {activePanel === "discover" && (
               <>
                 <div className="panel-heading">
-                  <p className="panel-eyebrow">01 — THE SHE EXPERIENCE</p>
-                  <h1>A little bit of <em>everything.</em></h1>
+                  <p className="panel-eyebrow">
+                    01 — THE SHE EXPERIENCE
+                  </p>
+
+                  <h1>
+                    A little bit of <em>everything.</em>
+                  </h1>
+
                   <p>
-                    Explore the different things that make this space special.
-                    Curiosity is always welcome here.
+                    Explore the different things that make this space
+                    special. Curiosity is always welcome here.
                   </p>
                 </div>
 
                 <div className="monet-card-grid">
                   {panels.discover.cards.map((card) => (
-                    <article className="monet-card" key={card.number}>
+                    <article
+                      className="monet-card"
+                      key={card.number}
+                    >
                       <div className="card-top">
                         <span>{card.number}</span>
                         <span>{card.symbol}</span>
                       </div>
+
                       <h2>{card.title}</h2>
                       <p>{card.description}</p>
+
                       <button onClick={() => navigate("about")}>
                         Discover more ↗
                       </button>
@@ -252,12 +393,22 @@ function App() {
               </>
             )}
 
+            {/* ABOUT */}
             {activePanel === "about" && (
               <div className="single-panel">
-                <p className="panel-eyebrow">02 — GET TO KNOW US</p>
-                <h1>Not just a website.<br />A little <em>universe.</em></h1>
+                <p className="panel-eyebrow">
+                  02 — GET TO KNOW US
+                </p>
+
+                <h1>
+                  Not just a website.
+                  <br />
+                  A little <em>universe.</em>
+                </h1>
+
                 <p>{panels.about.description}</p>
                 <p>{panels.about.extra}</p>
+
                 <button
                   className="monet-primary"
                   onClick={() => navigate("contact")}
@@ -266,104 +417,117 @@ function App() {
                 </button>
               </div>
             )}
-{activePanel === "office" && (
-  <>
-    <div className="panel-heading">
-      <p className="panel-eyebrow">
-        04 — YOUR CREATIVE WORKSPACE
-      </p>
 
-      <h1>
-        Make room for <em>ideas.</em>
-      </h1>
+            {/* OFFICE */}
+            {activePanel === "office" && (
+              <>
+                <div className="panel-heading">
+                  <p className="panel-eyebrow">
+                    04 — YOUR CREATIVE WORKSPACE
+                  </p>
 
-      <p>
-        Your little workspace for writing, organizing,
-        and creating. Choose an application to get started.
-      </p>
-    </div>
+                  <h1>
+                    Make room for <em>ideas.</em>
+                  </h1>
 
-    <div className="monet-card-grid">
+                  <p>
+                    Your little workspace for writing, organizing,
+                    and creating. Choose an application to get started.
+                  </p>
+                </div>
 
-      <article className="monet-card">
-        <div className="card-top">
-          <span>01</span>
-          <span>✧</span>
-        </div>
+                <div className="monet-card-grid">
+                  <article className="monet-card">
+                    <div className="card-top">
+                      <span>01</span>
+                      <span>✧</span>
+                    </div>
 
-        <h2>Microsoft Word</h2>
+                    <h2>Microsoft Word</h2>
 
-        <p>
-          Write documents, create notes, and work
-          on your ideas.
-        </p>
+                    <p>
+                      Write documents, create notes, and work
+                      on your ideas.
+                    </p>
 
-        <a
-          className="monet-primary"
-          href="https://www.office.com/launch/word"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open Word ↗
-        </a>
-      </article>
+                    <a
+                      className="monet-primary"
+                      href="https://www.office.com/launch/word"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open Word ↗
+                    </a>
+                  </article>
 
-      <article className="monet-card">
-        <div className="card-top">
-          <span>02</span>
-          <span>✳</span>
-        </div>
+                  <article className="monet-card">
+                    <div className="card-top">
+                      <span>02</span>
+                      <span>✳</span>
+                    </div>
 
-        <h2>Microsoft Excel</h2>
+                    <h2>Microsoft Excel</h2>
 
-        <p>
-          Organize information, manage spreadsheets,
-          and work with data.
-        </p>
+                    <p>
+                      Organize information, manage spreadsheets,
+                      and work with data.
+                    </p>
 
-        <a
-          className="monet-primary"
-          href="https://www.office.com/launch/excel"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open Excel ↗
-        </a>
-      </article>
+                    <a
+                      className="monet-primary"
+                      href="https://www.office.com/launch/excel"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open Excel ↗
+                    </a>
+                  </article>
 
-      <article className="monet-card">
-        <div className="card-top">
-          <span>03</span>
-          <span>♡</span>
-        </div>
+                  <article className="monet-card">
+                    <div className="card-top">
+                      <span>03</span>
+                      <span>♡</span>
+                    </div>
 
-        <h2>Microsoft PowerPoint</h2>
+                    <h2>Microsoft PowerPoint</h2>
 
-        <p>
-          Create presentations and bring your
-          stories to life.
-        </p>
+                    <p>
+                      Create presentations and bring your
+                      stories to life.
+                    </p>
 
-        <a
-          className="monet-primary"
-          href="https://www.office.com/launch/powerpoint"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open PowerPoint ↗
-        </a>
-      </article>
+                    <a
+                      className="monet-primary"
+                      href="https://www.office.com/launch/powerpoint"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open PowerPoint ↗
+                    </a>
+                  </article>
+                </div>
+              </>
+            )}
 
-    </div>
-  </>
-)}
-
+            {/* CONTACT */}
             {activePanel === "contact" && (
               <div className="single-panel contact-panel">
-                <p className="panel-eyebrow">03 — THE NEXT LITTLE THING</p>
-                <h1>Have something<br /><em>in mind?</em></h1>
+                <p className="panel-eyebrow">
+                  03 — THE NEXT LITTLE THING
+                </p>
+
+                <h1>
+                  Have something
+                  <br />
+                  <em>in mind?</em>
+                </h1>
+
                 <p>{panels.contact.description}</p>
-                <a className="monet-primary" href="mailto:hello@example.com">
+
+                <a
+                  className="monet-primary"
+                  href="mailto:hello@example.com"
+                >
                   Let's connect ↗
                 </a>
               </div>
@@ -374,13 +538,24 @@ function App() {
 
       {/* FOOTER / SCENE CONTROLS */}
       <footer className="monet-footer">
-        <span>© 2026 SHE. MADE WITH IMAGINATION.</span>
+        <span>
+          © 2026 SHE. MADE WITH IMAGINATION.
+        </span>
 
         <div className="scene-dots">
-          {["home", "discover", "about", "office", "garden", "contact"].map((panel, index) => (
+          {[
+            "home",
+            "discover",
+            "about",
+            "office",
+            "garden",
+            "contact",
+          ].map((panel, index) => (
             <button
               key={panel}
-              className={activePanel === panel ? "dot-active" : ""}
+              className={
+                activePanel === panel ? "dot-active" : ""
+              }
               onClick={() => navigate(panel)}
               aria-label={`Go to ${panel}`}
               title={panel}
