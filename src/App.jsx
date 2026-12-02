@@ -1,7 +1,5 @@
-
-import { useState, useLayoutEffect } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-
 import "./App.css";
 import "./MonetTheme.css";
 import "./Garden.css";
@@ -79,6 +77,7 @@ function App() {
   const [activePanel, setActivePanel] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
+
   // LOGIN STATE
   const [isAuthenticated, setIsAuthenticated] = useState(
     () => localStorage.getItem("she-authenticated") === "true"
@@ -98,7 +97,28 @@ function App() {
     setMenuOpen(false);
   };
 
+  // MUSIC PLAYER
+  const audioRef = useRef(null);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+  const toggleMusic = async () => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    if (audio.paused) {
+      try {
+        await audio.play();
+      } catch (error) {
+        console.error("Unable to play music:", error);
+      }
+    } else {
+      audio.pause();
+    }
+  };
+
   // NAVIGATION FUNCTION
+
   const navigate = (panel) => {
     setActivePanel(panel);
     setMenuOpen(false);
@@ -160,6 +180,7 @@ function App() {
     };
   }, [activePanel]);
 
+
   // SHOW LOGIN PAGE WHEN NOT AUTHENTICATED
   if (!isAuthenticated) {
     return (
@@ -178,7 +199,7 @@ function App() {
         onClick={() => navigate("home")}
         aria-label="Go to home"
       >
-        SHE<span>.</span>
+        HER JOURNAL<span>.</span>
       </button>
 
       <span className="header-caption">
@@ -225,38 +246,45 @@ function App() {
     </header>
   );
 
-  // MY GARDEN PAGE
-  if (activePanel === "garden") {
-    return createPortal(
-      <div
-        id="she-garden-v3"
-        className="website monet-site she-garden-page"
-      >
-        <PondEnvironment />
-
-        {siteHeader}
-
-        <main className="garden-page-main">
-          <Garden />
-        </main>
-
-        <footer className="garden-page-footer">
-          <span>© 2026 SHE. MADE WITH IMAGINATION.</span>
-
-          <button onClick={() => navigate("home")}>
-            BACK TO HOME ↑
-          </button>
-        </footer>
-      </div>,
-      document.body
-    );
-  }
-
   // MAIN WEBSITE
   return (
-    <div className="website monet-site">
-      <PondEnvironment />
-      <LotusCursor />
+    <>
+      <audio
+        ref={audioRef}
+        src="/music/i-see-the-light.mp3"
+        loop
+        preload="none"
+        onPlay={() => setIsMusicPlaying(true)}
+        onPause={() => setIsMusicPlaying(false)}
+      />
+
+      {activePanel === "garden" ? (
+        createPortal(
+          <div
+            id="she-garden-v3"
+            className="website monet-site she-garden-page"
+          >
+            <PondEnvironment />
+            {siteHeader}
+
+            <main className="garden-page-main">
+              <Garden />
+            </main>
+
+            <footer className="garden-page-footer">
+              <span>© 2026 SHE. MADE WITH IMAGINATION.</span>
+              <button onClick={() => navigate("home")}>
+                BACK TO HOME ↑
+              </button>
+            </footer>
+          </div>,
+          document.body
+        )
+      ) : (
+        <div className="website monet-site">
+          <PondEnvironment />
+          <LotusCursor />
+
 
       {/* NAVIGATION */}
       {siteHeader}
@@ -277,10 +305,6 @@ function App() {
         {activePanel === "home" && (
           <section className="home-scene scene-enter">
             <div className="home-copy">
-              <div className="hero-tag">
-                <span className="tag-dot" />
-                A LITTLE SPACE TO CREATE
-              </div>
 
               <p className="hero-label">
                 WELCOME TO SHE
@@ -335,14 +359,29 @@ function App() {
                 A universe of possibilities
               </div>
 
-              <span className="floating-petal petal-one">
-                ✿
-              </span>
-
-              <span className="floating-petal petal-two">
-                ✧
-              </span>
+              <span className="floating-petal petal-one">✿</span>
+              <span className="floating-petal petal-two">✧</span>
             </div>
+
+          
+          <button
+            className={`music-button ${isMusicPlaying ? "is-playing" : ""}`}
+            type="button"
+            onClick={toggleMusic}
+            aria-label={isMusicPlaying ? "Pause music" : "Play music"}
+          >
+            <span className="music-button-icon">
+              {isMusicPlaying ? "Ⅱ" : "♫"}
+            </span>
+
+            <span className="music-button-copy">
+              <span className="music-button-title">A little melody</span>
+              <span className="music-button-subtitle">I See the Light</span>
+            </span>
+
+            <span className="music-button-sparkle">✧</span>
+          </button>
+
           </section>
         )}
 
@@ -524,9 +563,9 @@ function App() {
 
                 <p>{panels.contact.description}</p>
 
-                <a
+                                <a
                   className="monet-primary"
-                  href="mailto:hello@example.com"
+                  href="mailto:arcebidoav@gmail.com, sherieidoreta@gmail.com"
                 >
                   Let's connect ↗
                 </a>
@@ -572,7 +611,9 @@ function App() {
           BACK TO HOME ↑
         </button>
       </footer>
-    </div>
+      </div>
+    )}
+  </>
   );
 }
 

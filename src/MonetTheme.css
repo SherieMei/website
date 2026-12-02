@@ -343,28 +343,63 @@ body {
   transition: .3s ease;
 }
 
-.monet-primary {
-  border: 1px solid rgba(255,255,255,.55);
-  background: linear-gradient(120deg, #6f9c8c, #779f9b);
-  color: white;
-  box-shadow: 0 10px 28px rgba(61, 111, 98, .18);
-}
 
-.monet-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(61, 111, 98, .25);
-}
-
+.monet-primary,
 .monet-secondary {
-  border: 1px solid rgba(255,255,255,.8);
-  background: rgba(247, 251, 245, .35);
-  backdrop-filter: blur(15px);
-  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(243, 250, 246, 0.38);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 35px rgba(68, 113, 102, 0.08);
+  color: #214C35;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.7s ease,
+    border-color 0.7s ease,
+    background 0.7s ease,
+    filter 0.7s ease;
 }
 
-.monet-secondary:hover {
-  background: rgba(255,255,255,.65);
+.monet-primary {
+  color: #214C35 !important;
 }
+
+.monet-primary::after,
+.monet-secondary::after {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 1.2s ease;
+  pointer-events: none;
+}
+
+.monet-primary:hover,
+.monet-secondary:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.95);
+  background: rgba(243, 250, 246, 0.58);
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 0.3),
+    0 8px 30px rgba(180, 210, 200, 0.2);
+  filter: brightness(1.12);
+}
+
+.monet-primary:hover::after,
+.monet-secondary:hover::after {
+  transform: translateX(100%);
+}
+
 
 .hero-bottom-note {
   display: flex;
@@ -1704,6 +1739,7 @@ body {
   scale: 1.025;
 }
 
+
 /* =========================================
    SHE — LOGOUT BUTTON
 ========================================= */
@@ -1716,22 +1752,17 @@ body {
   flex-shrink: 0;
   padding: 10px 17px;
   margin-left: 16px;
-
   border: 1px solid rgba(93, 165, 166, 0.3);
   border-radius: 30px;
-
   background: rgba(255, 255, 255, 0.55);
   color: #397d7d;
-
   font-family: inherit;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.5px;
-
   cursor: pointer;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-
   box-shadow: 0 5px 18px rgba(75, 145, 145, 0.08);
   transition: all 0.3s ease;
 }
@@ -1762,5 +1793,91 @@ body {
     margin-left: auto;
     padding: 9px 13px;
     font-size: 10px;
+  }
+}
+
+/* =========================================
+   SHE — MUSIC PLAYER
+========================================= */
+
+.music-button {
+  position: absolute;
+  top: 32%;
+  left: 48%;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 215px;
+  padding: 9px 16px 9px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  background: rgba(244, 250, 245, 0.65);
+  color: #315844;
+  box-shadow:
+    0 12px 32px rgba(55, 95, 76, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  cursor: pointer;
+  pointer-events: auto !important;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-button:hover {
+  transform: translate(-50%, calc(-50% - 4px));
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 16px 38px rgba(55, 95, 76, 0.19);
+}
+
+.music-button-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(190, 215, 195, 0.65);
+  color: #527c61;
+  font-size: 20px;
+}
+
+.music-button-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.music-button-title {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+.music-button-subtitle {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  color: #718b78;
+}
+
+.music-button-sparkle {
+  margin-left: auto;
+  font-size: 18px;
+  color: #8eaa91;
+}
+
+.music-button.is-playing .music-button-icon {
+  animation: musicPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(120, 160, 130, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px rgba(120, 160, 130, 0);
   }
 }
