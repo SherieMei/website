@@ -65,9 +65,9 @@ export default function Garden() {
       try {
         const result = await apiRequest();
         setData(formatGarden(result.data));
-        setNotice("Your garden is ready.");
+        setNotice("Your journal is ready.");
       } catch (error) {
-        setNotice(`Could not load your garden: ${error.message}`);
+        setNotice(`Could not open your journal: ${error.message}`);
       } finally {
         setLoading(false);
       }
@@ -92,7 +92,7 @@ export default function Garden() {
       });
 
       await refreshGarden(result);
-      setNotice("Garden name saved.");
+      setNotice("Journal name saved.");
     } catch (error) {
       setNotice(`Could not save name: ${error.message}`);
     }
@@ -125,14 +125,14 @@ export default function Garden() {
         color: colors[0]
       });
 
-      setNotice(editing ? "Idea updated in your garden." : "New idea planted!");
+      setNotice(editing ? "Your journal page has been updated." : "A new page has been added to your journal!");
     } catch (error) {
       setNotice(`Could not save idea: ${error.message}`);
     }
   }
 
   async function deleteIdea(id) {
-    if (!window.confirm("Delete this idea?")) return;
+    if (!window.confirm("Remove this journal page?")) return;
 
     try {
       const result = await apiRequest(`/ideas/${id}`, "DELETE");
@@ -148,7 +148,7 @@ export default function Garden() {
         });
       }
 
-      setNotice("Idea deleted.");
+      setNotice("Journal page removed.");
     } catch (error) {
       setNotice(`Could not delete idea: ${error.message}`);
     }
@@ -216,9 +216,9 @@ export default function Garden() {
     <div className="she-garden">
       <LotusCursor /> 
       <div className="garden-intro">
-        <p className="garden-kicker">05 / THE PERSONAL GARDEN</p>
-        <h1>Let your ideas <em>bloom.</em></h1>
-        <p>A little corner to collect thoughts, make plans and grow at your own pace.</p>
+        <p className="garden-kicker">05 / YOUR ENCHANTED JOURNAL</p>
+        <h1>A little book of <em>you.</em></h1>
+        <p>A magical place to gather your thoughts, keep little memories, and write the stories of your days.</p>
 
         <label>
           Your name
@@ -235,13 +235,13 @@ export default function Garden() {
 
       <div className="garden-stats">
         <div>
-          <small>WELCOME TO YOUR GARDEN</small>
+          <small>WELCOME TO YOUR JOURNAL</small>
           <h2>{data.name || "Creative soul"}</h2>
         </div>
 
         <div>
           <strong>{data.entries.length}</strong>
-          <small>Ideas planted</small>
+          <small>Pages written</small>
         </div>
 
         <div>
@@ -251,9 +251,9 @@ export default function Garden() {
       </div>
 
       <div className="garden-shortcuts">
-        <a href="#garden-write">Write an idea ↗</a>
+        <a href="#garden-write">Write a page ↗</a>
         <a href="#garden-planner">Plan a task ↗</a>
-        <a href="#garden-collection">Saved ideas ↗</a>
+        <a href="#garden-collection">Past entries ↗</a>
       </div>
 
       <div className="garden-layout">
@@ -262,8 +262,8 @@ export default function Garden() {
           className="garden-card"
           onSubmit={submit}
         >
-          <p className="garden-kicker">01 / PLANT A THOUGHT</p>
-          <h2>{editing ? "Edit your idea" : "A seed of inspiration"}</h2>
+          <p className="garden-kicker">01 / A FRESH PAGE</p>
+          <h2>{editing ? "Edit your idea" : "What is on your heart?"}</h2>
 
           <label>
             Title
@@ -272,7 +272,7 @@ export default function Garden() {
               maxLength={100}
               value={draft.title}
               onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-              placeholder="Give your idea a name"
+              placeholder="Give this page a title"
             />
           </label>
 
@@ -284,7 +284,7 @@ export default function Garden() {
               rows={5}
               value={draft.text}
               onChange={(e) => setDraft({ ...draft, text: e.target.value })}
-              placeholder="Write anything you want to create..."
+              placeholder="Write a memory, a thought, a dream, or anything you want to remember..."
             />
           </label>
 

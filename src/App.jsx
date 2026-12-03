@@ -3,11 +3,11 @@ import { createPortal } from "react-dom";
 import "./App.css";
 import "./MonetTheme.css";
 import "./Garden.css";
+import "./RapunzelTheme.css";
 
 import Garden from "./Garden";
 import LotusCursor from "./LotusCursor";
 import ThreeDScene from "./ThreeDScene";
-import PondEnvironment from "./PondEnvironment";
 import Login from "./Login";
 
 const panels = {
@@ -98,24 +98,24 @@ function App() {
   };
 
   // MUSIC PLAYER
-  const audioRef = useRef(null);
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+const audioRef = useRef(null);
+const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
-  const toggleMusic = async () => {
-    const audio = audioRef.current;
+const toggleMusic = async () => {
+  const audio = audioRef.current;
 
-    if (!audio) return;
+  if (!audio) return;
 
-    if (audio.paused) {
-      try {
-        await audio.play();
-      } catch (error) {
-        console.error("Unable to play music:", error);
-      }
-    } else {
-      audio.pause();
+  if (audio.paused) {
+    try {
+      await audio.play();
+    } catch (error) {
+      console.error("Unable to play music:", error);
     }
-  };
+  } else {
+    audio.pause();
+  }
+};
 
   // NAVIGATION FUNCTION
 
@@ -199,12 +199,8 @@ function App() {
         onClick={() => navigate("home")}
         aria-label="Go to home"
       >
-        HER JOURNAL<span>.</span>
+        SHE<span>.</span>
       </button>
-
-      <span className="header-caption">
-        THE FLOATING GARDEN
-      </span>
 
       <button
         className="menu-toggle monet-menu-toggle"
@@ -221,7 +217,7 @@ function App() {
           ["discover", "Discover"],
           ["about", "Our Space"],
           ["office", "Office"],
-          ["garden", "My Garden"],
+          ["garden", "My Journal"],
           ["contact", "Connect"],
         ].map(([panel, label]) => (
           <button
@@ -264,7 +260,7 @@ function App() {
             id="she-garden-v3"
             className="website monet-site she-garden-page"
           >
-            <PondEnvironment />
+            <div className="rapunzel-sky" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span className={`sky-lantern lantern-${i + 1}`} key={i}><i /></span>)}</div>
             {siteHeader}
 
             <main className="garden-page-main">
@@ -282,7 +278,7 @@ function App() {
         )
       ) : (
         <div className="website monet-site">
-          <PondEnvironment />
+          <div className="rapunzel-sky" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span className={`sky-lantern lantern-${i + 1}`} key={i}><i /></span>)}</div>
           <LotusCursor />
 
 
@@ -322,22 +318,6 @@ function App() {
                 Explore a world made to inspire you.
               </p>
 
-              <div className="hero-buttons">
-                <button
-                  className="monet-primary"
-                  onClick={() => navigate("discover")}
-                >
-                  Explore the space <span>↗</span>
-                </button>
-
-                <button
-                  className="monet-secondary"
-                  onClick={() => navigate("garden")}
-                >
-                  Open my garden
-                </button>
-              </div>
-
               <div className="hero-bottom-note">
                 CREATIVITY <span>✧</span> IMAGINATION{" "}
                 <span>✧</span> EXPLORATION
@@ -364,23 +344,26 @@ function App() {
             </div>
 
           
-          <button
-            className={`music-button ${isMusicPlaying ? "is-playing" : ""}`}
-            type="button"
-            onClick={toggleMusic}
-            aria-label={isMusicPlaying ? "Pause music" : "Play music"}
-          >
-            <span className="music-button-icon">
-              {isMusicPlaying ? "Ⅱ" : "♫"}
-            </span>
-
-            <span className="music-button-copy">
-              <span className="music-button-title">A little melody</span>
-              <span className="music-button-subtitle">I See the Light</span>
-            </span>
-
-            <span className="music-button-sparkle">✧</span>
-          </button>
+            <button
+              className={`music-button rapunzel-play ${isMusicPlaying ? "is-playing" : ""}`}
+              type="button"
+              onClick={toggleMusic}
+              aria-label={isMusicPlaying ? "Pause song" : "Play song"}
+              aria-pressed={isMusicPlaying}
+            >
+              <span className="play-orbit" aria-hidden="true">✦</span>
+              <span className="music-button-icon">
+                {isMusicPlaying ? "Ⅱ" : "♫"}
+              </span>
+              <span className="music-button-copy">
+                <span className="music-button-title">
+                  {isMusicPlaying ? "PAUSE SONG" : "PLAY SONG"}
+                </span>
+              </span>
+              <span className="play-sparkles" aria-hidden="true">
+                ✧　✦　✧
+              </span>
+            </button>
 
           </section>
         )}
