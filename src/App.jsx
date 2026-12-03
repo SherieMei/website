@@ -1,14 +1,8 @@
-import { useState, useLayoutEffect, useRef } from "react";
-import { createPortal } from "react-dom";
-import "./App.css";
-import "./MonetTheme.css";
-import "./Garden.css";
+import { useState, useRef } from "react";
 import "./RapunzelTheme.css";
-
 import Garden from "./Garden";
-import LotusCursor from "./LotusCursor";
-import ThreeDScene from "./ThreeDScene";
 import Login from "./Login";
+import LanternSky from "./LanternSky";
 
 const panels = {
   garden: {
@@ -124,72 +118,7 @@ const toggleMusic = async () => {
     setMenuOpen(false);
   };
 
-  // GARDEN SCROLL SETTINGS
-  useLayoutEffect(() => {
-    if (activePanel !== "garden") return;
-
-    const html = document.documentElement;
-    const body = document.body;
-
-    const saved = [html, body].map((el) => ({
-      el,
-      values: [
-        "overflow-y",
-        "height",
-        "max-height",
-        "position",
-        "touch-action",
-      ].map((key) => [
-        key,
-        el.style.getPropertyValue(key),
-        el.style.getPropertyPriority(key),
-      ]),
-    }));
-
-    for (const { el } of saved) {
-      const settings = {
-        "overflow-y": "auto",
-        height: "auto",
-        "max-height": "none",
-        position: "static",
-        "touch-action": "auto",
-      };
-
-      for (const [key, value] of Object.entries(settings)) {
-        el.style.setProperty(key, value, "important");
-      }
-    }
-
-    html.classList.add("she-garden-open");
-    window.scrollTo(0, 0);
-
-    return () => {
-      html.classList.remove("she-garden-open");
-
-      for (const { el, values } of saved) {
-        for (const [key, value, priority] of values) {
-          if (value) {
-            el.style.setProperty(key, value, priority);
-          } else {
-            el.style.removeProperty(key);
-          }
-        }
-      }
-
-      window.scrollTo(0, 0);
-    };
-  }, [activePanel]);
-
-
-  // SHOW LOGIN PAGE WHEN NOT AUTHENTICATED
-  if (!isAuthenticated) {
-    return (
-      <>
-        <LotusCursor />
-        <Login onLogin={handleLogin} />
-      </>
-    );
-  }
+  if (!isAuthenticated) return <Login onLogin={handleLogin} />;
 
   // WEBSITE HEADER
   const siteHeader = (
@@ -199,7 +128,7 @@ const toggleMusic = async () => {
         onClick={() => navigate("home")}
         aria-label="Go to home"
       >
-        SHE<span>.</span>
+        <span aria-hidden="true">☼</span> SHE.
       </button>
 
       <button
@@ -254,122 +183,28 @@ const toggleMusic = async () => {
         onPause={() => setIsMusicPlaying(false)}
       />
 
-      {activePanel === "garden" ? (
-        createPortal(
-          <div
-            id="she-garden-v3"
-            className="website monet-site she-garden-page"
-          >
-            <div className="rapunzel-sky" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span className={`sky-lantern lantern-${i + 1}`} key={i}><i /></span>)}</div>
-            {siteHeader}
-
-            <main className="garden-page-main">
-              <Garden />
-            </main>
-
-            <footer className="garden-page-footer">
-              <span>© 2026 SHE. MADE WITH IMAGINATION.</span>
-              <button onClick={() => navigate("home")}>
-                BACK TO HOME ↑
-              </button>
-            </footer>
-          </div>,
-          document.body
-        )
-      ) : (
-        <div className="website monet-site">
-          <div className="rapunzel-sky" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span className={`sky-lantern lantern-${i + 1}`} key={i}><i /></span>)}</div>
-          <LotusCursor />
-
-
-      {/* NAVIGATION */}
-      {siteHeader}
-
-      {/* MAIN SCENE */}
-      <main className="monet-stage">
-        <div className="scene-counter">
-          <span>
-            {activePanel === "home"
-              ? "00"
-              : panels[activePanel].number}
-          </span>
-          <i />
-          THE SHE EXPERIENCE
-        </div>
-
-        {/* HOME PAGE */}
-        {activePanel === "home" && (
-          <section className="home-scene scene-enter">
-            <div className="home-copy">
-
-              <p className="hero-label">
-                WELCOME TO SHE
-              </p>
-
-              <h1>
-                A world of
-                <br />
-                your <em>own.</em>
-              </h1>
-
-              <p className="hero-description">
-                A space where creativity blooms, ideas take shape,
-                and little things turn into something extraordinary.
-                Explore a world made to inspire you.
-              </p>
-
-              <div className="hero-bottom-note">
-                CREATIVITY <span>✧</span> IMAGINATION{" "}
-                <span>✧</span> EXPLORATION
+      <div className={`kingdom kingdom-${activePanel}`}>
+        <LanternSky />
+        {siteHeader}
+        <main>
+          {activePanel === "garden" && <Garden />}
+          {activePanel === "home" && (
+            <section className="tower-home">
+              <div className="home-copy">
+                <p className="eyebrow">Rapunzel’s valley</p>
+                <h1>Beyond the <em>tower.</em></h1>
+                <p>A window onto Rapunzel’s world. Watch dusk settle over the valley, then turn a page and make the story your own.</p>
+                <button className="gold-button" onClick={() => navigate("garden")}>Open my journal <span>↗</span></button>
+                <button className="song" onClick={toggleMusic} aria-pressed={isMusicPlaying}>{isMusicPlaying ? "Ⅱ  Pause" : "♫  Play"} I See the Light</button>
               </div>
-            </div>
-
-            <div className="home-art">
-              <div className="lotus-aura" />
-
-              <div className="lotus-frame">
-                <ThreeDScene />
-              </div>
-
-              <div className="glass-note note-top">
-                ✧ DREAM IN COLOR
-              </div>
-
-              <div className="glass-note note-bottom">
-                A universe of possibilities
-              </div>
-
-              <span className="floating-petal petal-one">✿</span>
-              <span className="floating-petal petal-two">✧</span>
-            </div>
-
-          
-            <button
-              className={`music-button rapunzel-play ${isMusicPlaying ? "is-playing" : ""}`}
-              type="button"
-              onClick={toggleMusic}
-              aria-label={isMusicPlaying ? "Pause song" : "Play song"}
-              aria-pressed={isMusicPlaying}
-            >
-              <span className="play-orbit" aria-hidden="true">✦</span>
-              <span className="music-button-icon">
-                {isMusicPlaying ? "Ⅱ" : "♫"}
-              </span>
-              <span className="music-button-copy">
-                <span className="music-button-title">
-                  {isMusicPlaying ? "PAUSE SONG" : "PLAY SONG"}
-                </span>
-              </span>
-              <span className="play-sparkles" aria-hidden="true">
-                ✧　✦　✧
-              </span>
-            </button>
-
-          </section>
-        )}
-
+              <figure className="valley-film">
+                <video controls playsInline preload="metadata" poster="/valley/tower.webp" aria-label="A twilight journey through Rapunzel’s valley" src="/valley/tower.mp4" />
+                <figcaption><span>The valley at dusk</span><i>Motion study</i></figcaption>
+              </figure>
+            </section>
+          )}
         {/* OTHER CONTENT PAGES */}
-        {activePanel !== "home" && (
+        {activePanel !== "home" && activePanel !== "garden" && (
           <section
             className="content-scene scene-enter"
             key={activePanel}
@@ -558,46 +393,9 @@ const toggleMusic = async () => {
         )}
       </main>
 
-      {/* FOOTER / SCENE CONTROLS */}
-      <footer className="monet-footer">
-        <span>
-          © 2026 SHE. MADE WITH IMAGINATION.
-        </span>
-
-        <div className="scene-dots">
-          {[
-            "home",
-            "discover",
-            "about",
-            "office",
-            "garden",
-            "contact",
-          ].map((panel, index) => (
-            <button
-              key={panel}
-              className={
-                activePanel === panel ? "dot-active" : ""
-              }
-              onClick={() => navigate(panel)}
-              aria-label={`Go to ${panel}`}
-              title={panel}
-            >
-              {String(index + 1).padStart(2, "0")}
-            </button>
-          ))}
-        </div>
-
-        <button
-          className="back-home"
-          onClick={() => navigate("home")}
-        >
-          BACK TO HOME ↑
-        </button>
-      </footer>
+      <footer className="kingdom-footer"><span>SHE. &nbsp; / &nbsp; The tower journal</span><button onClick={() => navigate("home")}>Back to home ↑</button></footer>
       </div>
-    )}
-  </>
+    </>
   );
 }
-
 export default App;

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import "./Garden.css";
-import LotusCursor from "./LotusCursor";
 
-const API_URL = "http://localhost:5000/api/garden";
+
+
+const API_URL = import.meta.env.VITE_GARDEN_API_URL;
 
 const moods = ["Inspired", "Calm", "Dreamy", "Focused", "Tired"];
 const colors = ["#d9b8e8", "#f3b9c9", "#b4d9cc", "#b8d9ef", "#f1d69b"];
@@ -30,6 +30,23 @@ function formatGarden(garden) {
 }
 
 async function apiRequest(endpoint = "", method = "GET", body = null) {
+  if (!API_URL) {
+    const key = "she-tower-journal";
+    const garden = JSON.parse(localStorage.getItem(key) || '{"name":"","ideas":[],"tasks":[]}');
+    if (method !== "GET") {
+      const [, section, id] = endpoint.split("/");
+      if (section === "name") garden.name = body.name;
+      else if (method === "POST") garden[section].push({ ...body, _id: crypto.randomUUID(), createdAt: new Date().toISOString() });
+      else {
+        const index = garden[section].findIndex(item => item._id === id);
+        if (index < 0) throw new Error("This item has already been removed.");
+        if (method === "DELETE") garden[section].splice(index, 1);
+        else Object.assign(garden[section][index], body);
+      }
+      localStorage.setItem(key, JSON.stringify(garden));
+    }
+    return { data: garden };
+  }
   const response = await fetch(`${API_URL}${endpoint}`, {
     method,
     headers: {
@@ -48,6 +65,7 @@ async function apiRequest(endpoint = "", method = "GET", body = null) {
 }
 
 export default function Garden() {
+  const [page, setPage] = useState("contents");
   const [data, setData] = useState(empty);
   const [draft, setDraft] = useState({
     title: "",
@@ -125,6 +143,7 @@ export default function Garden() {
         color: colors[0]
       });
 
+      setPage(editing || result.data.ideas.at(-1)._id);
       setNotice(editing ? "Your journal page has been updated." : "A new page has been added to your journal!");
     } catch (error) {
       setNotice(`Could not save idea: ${error.message}`);
@@ -148,6 +167,7 @@ export default function Garden() {
         });
       }
 
+      setPage("contents");
       setNotice("Journal page removed.");
     } catch (error) {
       setNotice(`Could not delete idea: ${error.message}`);
@@ -205,58 +225,41 @@ export default function Garden() {
 
     setEditing(entry.id);
 
-    document.querySelector(".garden-layout")?.scrollIntoView({
-      behavior: "smooth"
-    });
+    setPage("write");
   }
 
   const done = data.tasks.filter((x) => x.done).length;
 
+  const leaves = ["contents", "write", "planner", ...data.entries.map(entry => entry.id)];
+  const index = leaves.indexOf(page);
+  const entry = data.entries.find(item => item.id === page);
+  const seed = [...page].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 7);
+  const entryStyle = entry && {
+    "--ink": `hsl(${seed % 360} 32% 29%)`, "--petal": entry.color,
+    "--angle": (seed % 170) + "deg", "--space": (7 + seed % 11) + "px"
+  };
+
   return (
-    <div className="she-garden">
-      <LotusCursor /> 
-      <div className="garden-intro">
-        <p className="garden-kicker">05 / YOUR ENCHANTED JOURNAL</p>
-        <h1>A little book of <em>you.</em></h1>
-        <p>A magical place to gather your thoughts, keep little memories, and write the stories of your days.</p>
-
-        <label>
-          Your name
-          <input
-            maxLength={50}
-            value={data.name}
-            placeholder="What should we call you?"
-            onChange={updateName}
-            onBlur={saveName}
-            disabled={loading}
-          />
-        </label>
-      </div>
-
-      <div className="garden-stats">
-        <div>
-          <small>WELCOME TO YOUR JOURNAL</small>
-          <h2>{data.name || "Creative soul"}</h2>
-        </div>
-
-        <div>
-          <strong>{data.entries.length}</strong>
-          <small>Pages written</small>
-        </div>
-
-        <div>
-          <strong>{done}/{data.tasks.length}</strong>
-          <small>Tasks completed</small>
-        </div>
-      </div>
-
-      <div className="garden-shortcuts">
-        <a href="#garden-write">Write a page ↗</a>
-        <a href="#garden-planner">Plan a task ↗</a>
-        <a href="#garden-collection">Past entries ↗</a>
-      </div>
-
-      <div className="garden-layout">
+    <section className="book" aria-label="The tower journal">
+      <aside className="book-binding">
+        <p className="eyebrow">Rapunzel’s valley</p>
+        <h1>The tower <em>journal.</em></h1>
+        <nav aria-label="Journal chapters">
+          {[["contents","Contents"],["write","Writing desk"],["planner","Day planner"]].map(([key,label]) =>
+            <button key={key} aria-current={page === key ? "page" : undefined} onClick={() => setPage(key)}>{label}</button>)}
+        </nav>
+        <small>{API_URL ? "Saved to your garden database" : "Saved in this browser"}</small>
+      </aside>
+      <div className="book-paper">
+      <div className={`leaf leaf-${entry ? "entry layout-"+seed%3 : page}`} key={page} style={entryStyle || undefined}>
+      {page === "contents" && <div className="contents">
+        <p className="eyebrow">Bookplate</p><h2>Table of contents</h2>
+        <label>This book belongs to<input value={data.name} onChange={updateName} onBlur={saveName} placeholder="Your name" maxLength={50} disabled={loading} /></label>
+        {data.entries.length ? <ol>{data.entries.map((item,i) => <li key={item.id}><button onClick={() => setPage(item.id)}>{item.title}<span>{i+4}</span></button></li>)}</ol> :
+          <p>Your story begins with a blank page.</p>}
+        <button className="garden-action" onClick={() => setPage("write")}>Write a page ↗</button>
+      </div>}
+      {page === "write" && (
         <form
           id="garden-write"
           className="garden-card"
@@ -324,7 +327,7 @@ export default function Garden() {
           </fieldset>
 
           <button className="garden-action" type="submit">
-            {editing ? "Save changes" : "Plant my idea"} ↗
+            {editing ? "Save changes" : "Bind this page"} ↗
           </button>
 
           {editing && (
@@ -343,9 +346,9 @@ export default function Garden() {
               Cancel edit
             </button>
           )}
-        </form>
+        </form>)}
 
-        <div id="garden-planner" className="garden-card">
+        {page === "planner" && <div id="garden-planner" className="garden-card">
           <p className="garden-kicker">02 / GROW AT YOUR PACE</p>
           <h2>Little things to do</h2>
 
@@ -403,54 +406,20 @@ export default function Garden() {
           <p className="garden-tip">
             Small steps are still steps. Give yourself room to grow.
           </p>
-        </div>
+        </div>}
+        {entry && <article className="written-page">
+          <div className="printed-flowers" aria-hidden="true">{Array.from({length:9},(_,i) => {
+            const n = Math.imul(seed ^ (i + 1), 2654435761) >>> 0;
+            return <span key={i} style={{left: (i*12)+"%", top: (n%48)+"%", transform: `rotate(${n%180}deg) scale(${.6+(n%9)/10})`}}>{["✿","✦","❀"][n%3]}</span>;
+          })}</div>
+          <p className="eyebrow">{new Date(entry.date).toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"})} · {entry.mood}</p>
+          <h2>{entry.title}</h2><p className="entry-text">{entry.text}</p>
+          <div className="garden-options"><button onClick={() => startEditing(entry)}>Edit page</button><button onClick={() => deleteIdea(entry.id)}>Remove page</button></div>
+        </article>}
       </div>
-
-      <div id="garden-collection" className="garden-collection">
-        <p className="garden-kicker">03 / YOUR BLOOM COLLECTION</p>
-        <h2>Things you've grown.</h2>
-
-        {!data.entries.length && (
-          <p>Your first thought is waiting to bloom.</p>
-        )}
-
-        <div className="garden-entry-grid">
-          {data.entries.map((entry) => (
-            <article
-              key={entry.id}
-              className="garden-entry"
-              style={{ "--petal": entry.color }}
-            >
-              <span className="garden-flower" aria-hidden="true">✿</span>
-
-              <small>
-                {entry.mood} · {new Date(entry.date).toLocaleDateString()}
-              </small>
-
-              <h3>{entry.title}</h3>
-              <p>{entry.text}</p>
-
-              <div className="garden-options">
-                <button type="button" onClick={() => startEditing(entry)}>
-                  Edit
-                </button>
-
-                <button type="button" onClick={() => deleteIdea(entry.id)}>
-                  Delete
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+      <nav className="page-turn" aria-label="Turn pages"><button disabled={index<=0} onClick={() => setPage(leaves[index-1])}>← Previous</button><span>{index+1} / {leaves.length}</span><button disabled={index===leaves.length-1} onClick={() => setPage(leaves[index+1])}>Next →</button></nav>
       </div>
-
-      <p role="status" className="garden-status">
-        {notice}
-      </p>
-
-      <small>
-        Your ideas and tasks are saved in your garden database. Avoid storing sensitive information.
-      </small>
-    </div>
+      <p role="status" className="garden-status">{notice}</p>
+    </section>
   );
 }

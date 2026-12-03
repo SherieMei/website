@@ -1,32 +1,152 @@
-/* SHE ENCHANTED HOMEPAGE — append this file at the END of RapunzelTheme.css */
-.monet-site{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 76% 47%,rgba(255,221,224,.72),transparent 34%),radial-gradient(ellipse at 20% 78%,rgba(255,226,188,.35),transparent 38%),linear-gradient(145deg,#f4eaff 0%,#f7efff 34%,#eff8ff 68%,#fff3f4 100%)}
-.monet-site .rapunzel-sky{position:fixed!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;perspective:1100px!important;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.28),transparent 58%),radial-gradient(ellipse at 82% 76%,rgba(255,196,130,.16),transparent 35%)!important}
-.monet-site .rapunzel-sky:before,.monet-site .rapunzel-sky:after{content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important}
-.monet-site .rapunzel-sky:before{opacity:.55;background-image:radial-gradient(2px 2px at 12% 22%,#fff 45%,transparent 70%),radial-gradient(2px 2px at 26% 74%,#fff 45%,transparent 70%),radial-gradient(1.5px 1.5px at 66% 19%,#fff 45%,transparent 70%),radial-gradient(2px 2px at 88% 43%,#fff 45%,transparent 70%),radial-gradient(1.5px 1.5px at 73% 84%,#fff 45%,transparent 70%),radial-gradient(2px 2px at 43% 11%,#fff 45%,transparent 70%);animation:she-stardust 8s ease-in-out infinite alternate}
-.monet-site .rapunzel-sky:after{background:radial-gradient(ellipse at center,transparent 48%,rgba(110,78,133,.08) 100%)}
-.monet-site .monet-header,.monet-site .monet-stage,.monet-site .monet-footer{position:relative;z-index:2}
-.monet-site .monet-stage:has(.home-scene){min-height:calc(100svh - 105px)!important;height:calc(100svh - 105px)!important;box-sizing:border-box!important;padding:76px 6vw 30px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow:visible!important}
-.monet-site .monet-stage:has(.home-scene) .scene-counter{position:absolute!important;top:24px!important;left:7vw!important;z-index:4!important}
-.monet-site .home-scene{position:relative!important;width:min(1180px,100%)!important;max-width:1180px!important;min-height:0!important;height:min(590px,calc(100svh - 190px))!important;margin:0 auto!important;padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:center!important;justify-items:center!important;column-gap:clamp(24px,5vw,80px)!important;row-gap:0!important;text-align:left!important}
-.monet-site .home-copy{grid-column:1!important;grid-row:1!important;width:100%!important;max-width:530px!important;justify-self:end!important;align-self:center!important;align-items:flex-start!important;text-align:left!important;z-index:4!important;padding:0!important}
-.monet-site .home-copy h1{font-size:clamp(58px,6.4vw,94px)!important;line-height:.94!important;margin:16px 0 22px!important;text-shadow:0 7px 28px rgba(92,60,105,.12)!important}
-.monet-site .home-copy h1 em{color:#b889ad!important}.monet-site .hero-description{max-width:455px!important;line-height:1.9!important}.monet-site .hero-bottom-note{margin-top:27px!important;letter-spacing:2px!important}
-.monet-site .home-art{grid-column:2!important;grid-row:1!important;position:relative!important;width:min(100%,560px)!important;height:clamp(340px,48vh,500px)!important;justify-self:start!important;align-self:center!important;margin:0!important;perspective:1200px!important;transform-style:preserve-3d!important;filter:drop-shadow(0 22px 35px rgba(125,87,133,.15))!important}
-.monet-site .lotus-aura{width:92%!important;height:94%!important;background:radial-gradient(ellipse,rgba(255,222,235,.78),rgba(213,190,245,.34) 42%,rgba(255,220,188,.18) 62%,transparent 76%)!important;filter:blur(28px)!important;animation:she-aura-breathe 6s ease-in-out infinite alternate!important}
-.monet-site .lotus-frame{transform-style:preserve-3d!important;filter:drop-shadow(0 20px 28px rgba(219,147,184,.25))!important}
-.monet-site .glass-note{backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;background:rgba(255,255,255,.46)!important;border:1px solid rgba(255,255,255,.78)!important;box-shadow:0 10px 30px rgba(135,102,150,.10),inset 0 1px rgba(255,255,255,.8)!important}
-.monet-site .floating-petal{text-shadow:0 0 15px rgba(255,255,255,.95),0 0 28px rgba(240,165,204,.65)!important}
-/* Button is horizontally centered and sits in the middle zone of the screen. It never translates on hover. */
-.monet-site:has(.home-scene) .music-button.rapunzel-play,.monet-site:has(.home-scene) .music-button.rapunzel-play:hover{position:fixed!important;left:50%!important;top:68vh!important;z-index:20!important;width:292px!important;min-width:292px!important;min-height:76px!important;margin:0!important;padding:16px 30px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:13px!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:24px 46px 24px 46px!important;clip-path:none!important;background:linear-gradient(145deg,rgba(255,255,255,.76),transparent 38%),linear-gradient(120deg,#fff4dc 0%,#f5d5a4 42%,#d6a0a7 100%)!important;color:#65435f!important;box-shadow:0 0 0 5px rgba(255,255,255,.28),0 14px 34px rgba(112,78,127,.20),0 0 38px rgba(255,206,139,.54),inset 0 3px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(143,91,104,.12)!important;transform:translate(-50%,-50%)!important;transition:box-shadow .28s ease,filter .28s ease,background .28s ease!important;animation:none!important;cursor:pointer!important}
-.monet-site:has(.home-scene) .music-button.rapunzel-play:hover{filter:brightness(1.08) saturate(1.12)!important;box-shadow:0 0 0 8px rgba(255,255,255,.36),0 17px 40px rgba(112,78,127,.24),0 0 62px rgba(255,193,111,.78),inset 0 3px 0 #fff!important}
-.monet-site .music-button.rapunzel-play.is-playing{animation:none!important}.monet-site .music-button.rapunzel-play .play-orbit{position:absolute!important;inset:-9px!important;border:1px solid rgba(255,226,170,.85)!important;border-radius:29px 52px 29px 52px!important;animation:none!important;opacity:1!important;pointer-events:none!important}.monet-site .music-button.rapunzel-play .play-sparkles{color:#fff!important;text-shadow:0 0 8px #fff,0 0 20px #e9b76e!important;animation:none!important}
-.monet-site .music-button-icon{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:50%!important;color:#815777!important;background:radial-gradient(circle at 30% 25%,#fff 0%,#fff8e8 48%,#edcda8 100%)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 4px 12px rgba(105,65,85,.16),inset 0 1px 3px #fff!important}.monet-site .music-button-title{color:#65435f!important;font-size:12px!important;font-weight:700!important;letter-spacing:3px!important}
-/* Existing 12 lantern spans, now with visible 3D paper bodies, warm cores and independent drift */
-.monet-site .sky-lantern{position:absolute!important;display:block!important;width:22px!important;height:34px!important;border-radius:8px 8px 10px 10px!important;transform-style:preserve-3d!important;background:linear-gradient(90deg,#a75e4e 0%,#e9a16d 18%,#fff0c6 45%,#ffd88e 58%,#c97858 86%,#8d4e49 100%)!important;border:1px solid rgba(255,232,188,.88)!important;box-shadow:inset 3px 0 5px rgba(255,255,255,.55),inset -4px 0 7px rgba(112,51,46,.24),0 0 13px 4px rgba(255,196,115,.62),0 0 38px 13px rgba(255,177,92,.25)!important;opacity:.9!important;animation:she-lantern-drift var(--float-time,16s) ease-in-out infinite!important;animation-delay:var(--float-delay,0s)!important;will-change:translate,rotate!important}
-.monet-site .sky-lantern:before{content:""!important;position:absolute!important;left:2px!important;right:2px!important;top:-4px!important;height:6px!important;border:1px solid rgba(255,238,201,.9)!important;border-radius:50%!important;background:linear-gradient(90deg,#a85d45,#fff0c0,#a85d45)!important}.monet-site .sky-lantern:after{content:""!important;position:absolute!important;left:50%!important;bottom:-13px!important;width:1px!important;height:12px!important;background:linear-gradient(#f8d9a3,transparent)!important}
-.monet-site .sky-lantern i{position:absolute!important;inset:6px 5px 7px!important;display:block!important;border-radius:50%!important;background:radial-gradient(ellipse,#fff 0%,#fff1bb 32%,#ffbd68 68%,transparent 100%)!important;filter:blur(4px)!important;box-shadow:0 0 15px 5px rgba(255,211,139,.62)!important}
-.monet-site .lantern-1{left:8%;top:22%;--float-time:19s;--float-delay:-4s;transform:scale(.8)}.monet-site .lantern-2{left:19%;top:62%;--float-time:22s;--float-delay:-13s;transform:scale(.62)}.monet-site .lantern-3{left:32%;top:14%;--float-time:17s;--float-delay:-8s;transform:scale(.72)}.monet-site .lantern-4{left:44%;top:72%;--float-time:24s;--float-delay:-17s;transform:scale(.55)}.monet-site .lantern-5{left:57%;top:19%;--float-time:20s;--float-delay:-11s;transform:scale(.9)}.monet-site .lantern-6{left:68%;top:68%;--float-time:23s;--float-delay:-5s;transform:scale(.68)}.monet-site .lantern-7{left:80%;top:16%;--float-time:18s;--float-delay:-14s;transform:scale(.78)}.monet-site .lantern-8{left:91%;top:52%;--float-time:25s;--float-delay:-9s;transform:scale(.58)}.monet-site .lantern-9{left:5%;top:82%;--float-time:21s;--float-delay:-16s;transform:scale(.5)}.monet-site .lantern-10{left:37%;top:88%;--float-time:26s;--float-delay:-2s;transform:scale(.52)}.monet-site .lantern-11{left:74%;top:88%;--float-time:20s;--float-delay:-7s;transform:scale(.55)}.monet-site .lantern-12{left:94%;top:10%;--float-time:24s;--float-delay:-19s;transform:scale(.48)}
-@keyframes she-lantern-drift{0%,100%{translate:0 0;rotate:-3deg}25%{translate:10px -22px;rotate:2deg}55%{translate:-8px -48px;rotate:4deg}80%{translate:-13px -19px;rotate:-1deg}}
-@keyframes she-stardust{from{opacity:.28;transform:translateY(0)}to{opacity:.75;transform:translateY(-9px)}}@keyframes she-aura-breathe{from{opacity:.72;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
-@media(max-width:760px){.monet-site .monet-stage:has(.home-scene){height:auto!important;min-height:calc(100svh - 75px)!important;padding:95px 5% 120px!important}.monet-site .home-scene{width:100%!important;height:auto!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;row-gap:0!important;text-align:center!important}.monet-site .home-copy{grid-column:1!important;grid-row:1!important;justify-self:center!important;align-items:center!important;text-align:center!important}.monet-site .home-copy h1{font-size:clamp(49px,13vw,72px)!important}.monet-site .hero-description{margin:0 auto!important}.monet-site .home-art{grid-column:1!important;grid-row:2!important;width:100%!important;height:250px!important;justify-self:center!important}.monet-site:has(.home-scene) .music-button.rapunzel-play,.monet-site:has(.home-scene) .music-button.rapunzel-play:hover{position:fixed!important;left:50%!important;top:76vh!important;width:min(292px,86vw)!important;min-width:0!important;transform:translate(-50%,-50%)!important}}
-@media(prefers-reduced-motion:reduce){.monet-site .sky-lantern,.monet-site .rapunzel-sky:before,.monet-site .lotus-aura{animation:none!important}}
+:root {
+  color: #302438; background: #f8f2e9; font-family: "DM Sans", Arial, sans-serif;
+  --paper: #fcf7ed; --plum: #32233e; --gold: #e9bd78; --edge: #cbba9c;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+button, input, textarea { font: inherit }
+button, a { touch-action: manipulation }
+button { cursor: pointer; color: inherit; background: none; border: 0 }
+button:disabled { cursor: default; opacity: .45 }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #b27924; outline-offset: 3px }
+h1,h2,h3,.wordmark,.monet-logo,.tower-caption p,.valley-film figcaption { font-family: "Baskerville", Georgia, serif; font-weight: 400 }
+h1,h2,h3,figure { margin: 0 }
+em { font-weight: 400; color: #a15b73 }
+.eyebrow,.panel-eyebrow,.garden-kicker,.login-field label,.kingdom-footer,.book-binding small { font: 600 .68rem/1.6 Arial,sans-serif; letter-spacing: .19em; text-transform: uppercase }
+.login-page { display: grid; grid-template-columns: 54% 46%; min-height: 100svh; background: var(--paper) }
+.tower-view { position: relative; isolation: isolate; overflow: hidden; background: #40364a url('/valley/tower.webp') 62% center/cover }
+.tower-view::before { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#21192fec,transparent 43%) }
+.tower-view::after { content:""; position:absolute; inset:22px; border:1px solid #edce984a; pointer-events:none }
+.tower-caption { position:absolute; left:9%; bottom:8%; color:#fff8ea }
+.tower-caption .eyebrow,.book-binding .eyebrow,.kingdom .eyebrow,.panel-eyebrow { color:var(--gold) }
+.tower-caption p { font-size:clamp(2.9rem,5.6vw,6.3rem); line-height:.96; margin:.2em 0 0 }
+.tower-caption em,.home-copy em,.kingdom .content-scene em,.book-binding em { color:#f3cc8a }
+.login-content { padding:clamp(35px,6vw,100px); align-self:center; width:min(100%,680px); margin:auto }
+.wordmark,.monet-logo { font-size:2rem; letter-spacing:-.06em }
+.wordmark span,.monet-logo span { color:#b28039; margin-right:.18em }
+.login-card { margin-top:clamp(28px,5vh,64px) }
+.login-card .eyebrow { color:#855b34 }
+.login-card h1 { font-size:clamp(3rem,4.5vw,5.8rem); line-height:1.02; letter-spacing:-.055em }
+.login-description { margin:1rem 0 2rem; line-height:1.6;color:#645963 }
+.login-field,label { display:grid; gap:.45rem }
+.login-field { margin:1rem 0 }
+input:not([type=checkbox]),textarea { border:1px solid #cbbcae; background:#fffcf5; border-radius:5px; padding:.78rem .9rem; color:var(--plum); width:100%; min-width:0 }
+.password-wrapper { display:flex; position:relative }
+.password-wrapper input { padding-right:4rem }
+.show-password { position:absolute; right:.4rem; height:100%; font-size:.8rem }
+.login-submit,.gold-button,.garden-action { padding:.86rem 1.3rem; border-radius:5px; background:var(--plum); color:#fff6e4; font-weight:600 }
+.login-submit { width:100%; display:flex; justify-content:space-between; margin-top:1.4rem }
+.login-switch { text-align:center; font-size:.88rem; margin-top:1.3rem }
+.login-switch button,.song { text-decoration:underline; text-underline-offset:.32em }
+.login-message { color:#873d51 }
+.kingdom { isolation:isolate; position:relative; min-height:100svh; display:flex; flex-direction:column; color:#faf2e4; background:radial-gradient(ellipse at 80% 60%,#503750,#2c243d 55%,#221e31); padding:0 clamp(18px,5vw,92px) }
+.kingdom main,.kingdom-footer,.monet-header { width:min(100%,1360px); margin-inline:auto; position:relative }
+.monet-header,.kingdom-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid #e3c8934d; min-height:80px }
+.monet-header { z-index:3 }
+.monet-logo { color:#fff8eb; white-space:nowrap; padding:0 }
+.monet-nav { display:flex; gap:clamp(.1rem,1.3vw,1.6rem) }
+.monet-nav button,.monet-logout { font-size:.87rem; padding:.65rem .45rem }
+.monet-nav .nav-active { color:#f4d094; box-shadow:inset 0 -1px #deac62 }
+.monet-logout { border:1px solid #b69c84; border-radius:99px; padding:.52rem 1rem }
+.menu-toggle { display:none }
+.kingdom main { flex:1; display:grid; align-items:center; padding:clamp(36px,6vw,90px) 0 }
+.tower-home { display:grid; grid-template-columns:.8fr 1.35fr; gap:5vw; align-items:center }
+.home-copy h1,.content-scene h1,.book-binding h1 { font-size:clamp(3.6rem,7vw,7.7rem); line-height:.98; letter-spacing:-.065em }
+.home-copy h1 em,.book-binding em { display:block }
+.home-copy > p:not(.eyebrow),.content-scene p:not(.panel-eyebrow) { font-size:1rem; line-height:1.7; max-width:42em; color:#e2d5dd }
+.gold-button { color:#382a38; background:#f1ce95; margin:1rem 0; display:inline-flex; gap:1.6rem }
+.song { display:block; color:#e8cfaf; font-size:.85rem; padding:.45rem 0 }
+.valley-film { padding:8px; border:1px solid #c29d696e; border-radius:100px 100px 5px 5px; background:#292333; box-shadow:0 24px 60px #16101d68; overflow:hidden }
+.valley-film video { width:100%; display:block; aspect-ratio:1.55; object-fit:cover; border-radius:93px 93px 2px 2px; background:#271f31 }
+.valley-film figcaption { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:1rem .8rem .6rem; font-size:1.2rem }
+.valley-film i { color:#ceb69b; font-size:.9rem }
+.kingdom-footer { min-height:64px; border-top:1px solid #e3c8934d; border-bottom:0; color:#dac8b5; font-size:.59rem }
+.kingdom-footer button { font:inherit }
+.content-scene { width:min(1100px,100%); margin:auto }
+.content-scene h1 { font-size:clamp(3rem,6vw,6.4rem) }
+.monet-card-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2rem }
+.monet-card { background:var(--paper); border-radius:4px 32px 4px 4px; color:var(--plum); padding:clamp(1.3rem,3vw,3rem) }
+.monet-card h2 { font-size:2rem }
+.content-scene .monet-card p { color:#594d59 }
+.card-top { display:flex; justify-content:space-between; margin-bottom:1.5rem; color:#83582f }
+.monet-primary,.monet-card button { display:inline-block; color:inherit; text-decoration:underline; text-underline-offset:4px; padding:.6rem 0 }
+.single-panel { padding:clamp(30px,7vw,100px); border:1px solid #ccad7e70; background:linear-gradient(90deg,#302339f5 25%,#2b2139ac), url('/valley/tower.webp') center/cover }
+.kingdom-contact .single-panel { border-radius:7rem 7rem 0 0; background-position:bottom }
+.kingdom-office { background:radial-gradient(at 60% 30%,#5d3850,#302337 75%) }
+.lantern-sky { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1; perspective:900px; container-type:size }
+.tower-view .lantern-sky { z-index:0 }
+.lantern-anchor { position:absolute; width:26px; height:38px; transform-style:preserve-3d; transform:scale(var(--size)); top:100%; animation:rise var(--duration) linear var(--delay) infinite }
+.lantern-anchor::before { content:""; position:absolute; inset:-32px; background:radial-gradient(ellipse,#ffc36f6b,transparent 67%) }
+.lantern-volume { transform-style:preserve-3d; transform:rotateX(-14deg) rotateY(24deg); width:26px; height:38px; animation:turn 21s linear var(--delay) infinite }
+.lantern-volume i { position:absolute; left:8px; width:10.1px; height:38px; border-block:2px solid #b87440; background:linear-gradient(120deg,transparent,#834235 var(--shade),transparent 65%),linear-gradient(#e8a467,#ffdc91 63%,#ffbc69); backface-visibility:hidden }
+.lantern-lid,.lantern-base { position:absolute; width:26px; height:26px; background:#b97c49; clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%); transform:rotateX(90deg); top:-13px }
+.lantern-base { top:25px; background:radial-gradient(#fff2b6,#f4bc69 55%,#ad6a42 62%) }
+.lantern-flame { position:absolute; left:10px; top:30px; width:6px; height:9px; border-radius:50%; background:#fff3b6 }
+@keyframes rise {
+  0%   { translate:0 42px }
+  25%  { translate:var(--drift) calc(21px - 25cqh) }
+  50%  { translate:0 -50cqh }
+  75%  { translate:calc(-1 * var(--drift)) calc(-21px - 75cqh) }
+  100% { translate:0 calc(-42px - 100cqh) }
+}
+@keyframes turn { to { transform:rotateX(-14deg) rotateY(384deg) } }
+.book { display:grid; grid-template-columns:minmax(210px,.68fr) minmax(0,1.32fr); width:min(1040px,100%); margin:auto; align-items:stretch }
+.book-binding { padding:clamp(24px,4vw,60px); display:flex; flex-direction:column; color:#fff6e6; background:linear-gradient(0deg,#30213be8 10%,#30213ba8 80%),url('/valley/tower.webp') 76% center/cover; border:5px solid #51344b; outline:1px solid #be9b61; outline-offset:-12px; border-radius:12px 0 0 12px }
+.book-binding h1 { font-size:clamp(2.7rem,5vw,5rem) }
+.book-binding nav { margin:2rem 0; display:grid; gap:.3rem }
+.book-binding button { color:#faf1dd; text-align:left; border-bottom:1px solid #dac59c50; padding:.55rem 0 }
+.book-binding button[aria-current] { color:var(--gold); font-weight:bold }
+.book-binding small { margin-top:auto; letter-spacing:.09em; color:#dfcebc }
+.book-paper { display:flex; flex-direction:column; background:#f6eddc; color:var(--plum); border:1px solid #c7ad89; border-left:5px solid #ccb99c; border-radius:0 12px 12px 0; box-shadow:2px 3px #ad987d,4px 5px #ece1ca,6px 7px #aa967c,0 20px 45px #17102260; overflow:hidden }
+.leaf { flex:1; min-height:420px; padding:clamp(24px,4vw,58px); transform-origin:left; animation:leaf-in .38s ease-out; overflow-wrap:anywhere }
+@keyframes leaf-in { from { opacity:.65;transform:perspective(1000px) rotateY(-8deg) } }
+.leaf h2 { font-size:clamp(2rem,3.7vw,3.8rem); line-height:1.08; letter-spacing:-.04em; margin-bottom:1.1rem }
+.leaf .eyebrow,.garden-kicker { color:#795334 }
+.leaf-contents { background:radial-gradient(ellipse at 100% 0,#eed5a4,transparent 50%),#fcf5e5 }
+.contents label,.garden-card label { font-size:.86rem; margin:1rem 0 }
+.contents ol { padding-left:1.3rem; max-height:18rem; overflow:auto }
+.contents li button { width:100%; text-align:left; display:flex; justify-content:space-between; gap:1rem; padding:.5rem 0; border-bottom:1px dotted var(--edge) }
+.leaf-write { background:repeating-linear-gradient(0deg,#846d9a13 0 1px,transparent 1px 25px),#fbf2f3 }
+.leaf-planner { background:linear-gradient(90deg,#849b8420 1px,transparent 1px),linear-gradient(#849b8420 1px,transparent 1px),#edf1df; background-size:20px 20px }
+.garden-card fieldset { border:0; padding:0; margin:1rem 0 }
+.garden-card legend { font-size:.86rem; margin-bottom:.5rem }
+.garden-options { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem }
+.garden-options button,.garden-task button { border:1px solid #b6a29d; background:#fffbf2; border-radius:1rem; padding:.38rem .7rem; font-size:.8rem }
+.garden-options [aria-pressed=true] { outline:2px solid #614263; outline-offset:1px }
+.garden-options .garden-swatch { width:24px; height:24px; background:var(--swatch) }
+.garden-task-form,.garden-task,.garden-task label { display:flex; align-items:center; gap:.6rem }
+.garden-task { justify-content:space-between; border-bottom:1px dashed #9eab95 }
+.garden-task label { min-width:0 }
+.garden-task-form { margin:1rem 0 }
+progress { width:100%; accent-color:#65734e }
+.leaf-entry { color:var(--ink); background:linear-gradient(var(--angle),var(--petal),transparent 68%),repeating-linear-gradient(var(--angle),transparent 0 var(--space),#cab79340 calc(var(--space) + 1px)),#fff9e9 }
+.printed-flowers { height:85px; position:relative; overflow:hidden; color:var(--ink); opacity:.6 }
+.printed-flowers span { position:absolute; font:2.5rem Georgia,serif }
+.layout-1 h2 { text-align:right; border-bottom:1px solid; padding-bottom:.5rem }
+.layout-2 h2 { border-left:4px double; padding-left:.5em }
+.entry-text { white-space:pre-wrap; font:1.13rem/1.8 Georgia,serif; margin:1.2rem 0 2rem }
+.page-turn { display:flex; align-items:center; justify-content:space-between; padding:1rem clamp(16px,3vw,40px); border-top:1px solid var(--edge); font-size:.82rem; background:#f6eddc }
+.garden-status { grid-column:1/-1; color:#dccdc3; font-size:.83rem; text-align:right; margin-bottom:0 }
+@media(max-width:780px) {
+ .login-page { grid-template-columns:1fr }
+ .tower-view { min-height:31svh; background-position:center 37% }
+ .tower-view::after { inset:12px }
+ .tower-caption { bottom:16%;left:7% }
+ .tower-caption p { font-size:2.7rem }
+ .login-content { padding:28px 7% 45px }
+ .login-card { margin-top:18px }
+ .monet-header { min-height:65px }
+ .menu-toggle { display:block; margin-left:auto; font-size:1.4rem }
+ .monet-nav { display:none; position:absolute; top:100%; left:0; right:0; background:#33273e; padding:1rem; border:1px solid #917a65 }
+ .monet-nav.nav-open { display:grid; grid-template-columns:1fr 1fr }
+ .tower-home,.monet-card-grid { grid-template-columns:1fr }
+ .tower-home { gap:2rem }
+ .book { grid-template-columns:1fr }
+ .book-binding { border-radius:10px 10px 0 0; padding:22px }
+ .book-binding h1 { font-size:2.6rem }
+ .book-binding h1 em { display:inline }
+ .book-binding nav { display:flex; gap:1rem; flex-wrap:wrap; margin:.6rem 0 }
+ .book-paper { border-radius:0 0 8px 8px }
+ .leaf { min-height:320px }
+}
+@media(prefers-reduced-motion:reduce) { .lantern-anchor,.lantern-volume,.leaf { animation:none } .lantern-anchor { top:var(--rest-height) } }

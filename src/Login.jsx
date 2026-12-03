@@ -1,6 +1,6 @@
 
-import { useState, useRef, useEffect } from "react";
-import "./Login.css";
+import { useState } from "react";
+import LanternSky from "./LanternSky";
 
 function Login({ onLogin }) {
   const [mode, setMode] = useState("login");
@@ -10,65 +10,6 @@ function Login({ onLogin }) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
-
-const [soundOn, setSoundOn] = useState(false);
-const iframeRef = useRef(null);
-
-useEffect(() => {
-  const iframe = iframeRef.current;
-
-  if (!iframe) return;
-
-  const sendCommand = (func) => {
-    iframe.contentWindow?.postMessage(
-      JSON.stringify({
-        event: "command",
-        func,
-        args: [],
-      }),
-      "*"
-    );
-  };
-
-  const handleReady = (event) => {
-    if (event.source !== iframe.contentWindow) return;
-
-    try {
-      const data = JSON.parse(event.data);
-
-      if (data.event === "onReady") {
-        sendCommand("unMute");
-        setSoundOn(true);
-      }
-    } catch {
-      // Ignore unrelated YouTube messages.
-    }
-  };
-
-  window.addEventListener("message", handleReady);
-
-  return () => {
-    window.removeEventListener("message", handleReady);
-  };
-}, []);
-
-
-  const toggleSound = () => {
-  const iframe = document.querySelector(".login-video iframe");
-
-  if (!iframe?.contentWindow) return;
-
-  iframe.contentWindow.postMessage(
-    JSON.stringify({
-      event: "command",
-      func: soundOn ? "mute" : "unMute",
-      args: [],
-    }),
-    "*"
-  );
-
-  setSoundOn(!soundOn);
-};
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -131,51 +72,14 @@ useEffect(() => {
     <div className="login-page">
       {/* YouTube cinematic background */}
 
-<div className="login-video">
-  <iframe
-    ref={iframeRef}
-src="https://www.youtube.com/embed/ycoY201RTRo?autoplay=1&mute=1&controls=0&loop=1&playlist=ycoY201RTRo&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"    referrerPolicy="strict-origin-when-cross-origin"
-  ></iframe>
-</div>
-
-<button
-  className="sound-toggle"
-  type="button"
-  onClick={toggleSound}
-  aria-label={soundOn ? "Mute sound" : "Turn sound on"}
-  title={soundOn ? "Mute sound" : "Turn sound on"}
->
-  {soundOn ? "🔊" : "🔇"}
-</button>
-
-
-      {/* Sound toggle */}
-      <button
-  className="sound-toggle"
-  type="button"
-  onClick={toggleSound}
-  aria-label={soundOn ? "Mute sound" : "Turn sound on"}
-  title={soundOn ? "Mute sound" : "Turn sound on"}
->
-  {soundOn ? "🔊" : "🔇"}
-</button>
-
-      <div className="water-orb water-orb-one"></div>
-      <div className="water-orb water-orb-two"></div>
-      <div className="water-orb water-orb-three"></div>
-
+<aside className="tower-view" aria-label="Rapunzel's tower overlooking the valley at dusk">
+        <LanternSky />
+        <div className="tower-caption"><span className="eyebrow">Rapunzel’s valley</span><p>Beyond the <em>tower.</em></p></div>
+      </aside>
       <div className="login-content">
-        <div className="login-brand">
-          <span className="login-logo">SHE<span>.</span></span>
-          <p>THE FLOATING GARDEN</p>
-        </div>
-
+        <div className="wordmark"><span aria-hidden="true">☼</span> SHE.</div>
         <div className="login-card">
-          <div className="login-card-top">
-            <span className="login-eyebrow">A LITTLE SPACE TO CREATE</span>
-            <span className="login-flower">✿</span>
-          </div>
-
+          <p className="eyebrow">The tower journal</p>
           <h1>
             {mode === "login" ? (
               <>Welcome <em>back.</em></>
@@ -186,15 +90,15 @@ src="https://www.youtube.com/embed/ycoY201RTRo?autoplay=1&mute=1&controls=0&loop
 
           <p className="login-description">
             {mode === "login"
-              ? "Come back to your little world of creativity."
-              : "Make an account and let your creativity bloom."}
+              ? "Your journal is waiting by the tower window."
+              : "Make a place for your stories in Rapunzel’s valley."}
           </p>
 
           <form onSubmit={handleSubmit}>
             {mode === "signup" && (
               <div className="login-field">
-                <label>YOUR NAME</label>
-                <input
+                <label htmlFor="login-name">YOUR NAME</label>
+                <input id="login-name"
                   type="text"
                   placeholder="Enter your name"
                   value={name}
@@ -205,8 +109,8 @@ src="https://www.youtube.com/embed/ycoY201RTRo?autoplay=1&mute=1&controls=0&loop
             )}
 
             <div className="login-field">
-              <label>EMAIL ADDRESS</label>
-              <input
+              <label htmlFor="login-email">EMAIL ADDRESS</label>
+              <input id="login-email"
                 type="email"
                 placeholder="you@example.com"
                 value={email}
@@ -216,9 +120,9 @@ src="https://www.youtube.com/embed/ycoY201RTRo?autoplay=1&mute=1&controls=0&loop
             </div>
 
             <div className="login-field">
-              <label>PASSWORD</label>
+              <label htmlFor="login-password">PASSWORD</label>
               <div className="password-wrapper">
-                <input
+                <input id="login-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
                   value={password}
@@ -237,8 +141,8 @@ src="https://www.youtube.com/embed/ycoY201RTRo?autoplay=1&mute=1&controls=0&loop
 
             {mode === "signup" && (
               <div className="login-field">
-                <label>CONFIRM PASSWORD</label>
-                <input
+                <label htmlFor="login-confirm-password">CONFIRM PASSWORD</label>
+                <input id="login-confirm-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Confirm your password"
                   value={confirmPassword}
@@ -276,9 +180,7 @@ src="https://www.youtube.com/embed/ycoY201RTRo?autoplay=1&mute=1&controls=0&loop
           </div>
         </div>
 
-        <p className="login-footer">
-          A WORLD OF YOUR OWN <span>✧</span> MADE WITH IMAGINATION
-        </p>
+
       </div>
     </div>
   );
