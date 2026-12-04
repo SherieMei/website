@@ -3,6 +3,8 @@ import { useState } from "react";
 import "./Login.css";
 import LotusCursor from "./LotusCursor";
 
+const API_URL = "http://localhost:5000/api/auth";
+
 function Login({ onLogin }) {
   const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
@@ -11,19 +13,19 @@ function Login({ onLogin }) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [soundOn, setSoundOn] = useState(false);
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
 
-    const savedAccount = JSON.parse(
-      localStorage.getItem("she-account") || "null"
-    );
+    if (loading) return;
 
     if (mode === "signup") {
-      if (password.length < 6) {
-        setMessage("Your password must have at least 6 characters.");
+      if (password.length < 8) {
+        setMessage("Your password must have at least 8 characters.");
         return;
       }
 
@@ -31,34 +33,57 @@ function Login({ onLogin }) {
         setMessage("Your passwords do not match.");
         return;
       }
-
-      const account = {
-        name,
-        email: email.toLowerCase(),
-        password,
-      };
-
-      localStorage.setItem("she-account", JSON.stringify(account));
-      setMessage("Your account has been created!");
-
-      onLogin();
-      return;
     }
 
-    if (!savedAccount) {
-      setMessage("No account found. Please create an account first.");
-      return;
-    }
+    setLoading(true);
 
-    if (
-      email.toLowerCase() !== savedAccount.email ||
-      password !== savedAccount.password
-    ) {
-      setMessage("Incorrect email or password.");
-      return;
-    }
+    try {
+      const endpoint =
+        mode === "signup" ? "/register" : "/login";
 
-    onLogin();
+      const body =
+        mode === "signup"
+          ? { name, email: email.trim().toLowerCase(), password }
+          : { email: email.trim().toLowerCase(), password };
+
+      const response = await fetch(`${API_URL}${endpoint}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        setMessage(data.message || "Something went wrong.");
+        return;
+      }
+
+      if (mode === "signup") {
+        setMessage("Your account has been created! Please log in.");
+        setMode("login");
+        setPassword("");
+        setConfirmPassword("");
+        return;
+      }
+
+      // Save authentication information after successful login.
+      localStorage.setItem("she-token", data.token);
+      localStorage.setItem("she-user", JSON.stringify(data.user));
+      localStorage.setItem("she-authenticated", "true");
+
+      onLogin(data.user);
+
+    } catch (error) {
+      console.error("Authentication error:", error);
+      setMessage(
+        "Unable to connect to the server. Please check your connection."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const changeMode = (newMode) => {
@@ -73,6 +98,7 @@ function Login({ onLogin }) {
   return (
     <div className="login-page">
       <LotusCursor />
+
       <video
         className="login-video"
         src="/login/background.mp4"
@@ -86,6 +112,7 @@ function Login({ onLogin }) {
         aria-hidden="true"
         tabIndex={-1}
       />
+
       <button
         className="sound-toggle"
         type="button"
@@ -108,7 +135,9 @@ function Login({ onLogin }) {
 
         <div className="login-card">
           <div className="login-card-top">
-            <span className="login-eyebrow">A LITTLE SPACE TO CREATE</span>
+            <span className="login-eyebrow">
+              A LITTLE SPACE TO CREATE
+            </span>
             <span className="login-flower">✿</span>
           </div>
 
@@ -130,7 +159,8 @@ function Login({ onLogin }) {
             {mode === "signup" && (
               <div className="login-field">
                 <label htmlFor="login-name">YOUR NAME</label>
-                <input id="login-name"
+                <input
+                  id="login-name"
                   type="text"
                   placeholder="Enter your name"
                   value={name}
@@ -142,7 +172,8 @@ function Login({ onLogin }) {
 
             <div className="login-field">
               <label htmlFor="login-email">EMAIL ADDRESS</label>
-              <input id="login-email"
+              <input
+                id="login-email"
                 type="email"
                 placeholder="you@example.com"
                 value={email}
@@ -154,13 +185,15 @@ function Login({ onLogin }) {
             <div className="login-field">
               <label htmlFor="login-password">PASSWORD</label>
               <div className="password-wrapper">
-                <input id="login-password"
+                <input
+                  id="login-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
+
                 <button
                   type="button"
                   className="show-password"
@@ -173,8 +206,11 @@ function Login({ onLogin }) {
 
             {mode === "signup" && (
               <div className="login-field">
-                <label htmlFor="login-confirm-password">CONFIRM PASSWORD</label>
-                <input id="login-confirm-password"
+                <label htmlFor="login-confirm-password">
+                  CONFIRM PASSWORD
+                </label>
+                <input
+                  id="login-confirm-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Confirm your password"
                   value={confirmPassword}
@@ -188,8 +224,17 @@ function Login({ onLogin }) {
               <p className="login-message">{message}</p>
             )}
 
-            <button type="submit" className="login-submit">
-              {mode === "login" ? "Enter SHE" : "Create Account"} <span>↗</span>
+            <button
+              type="submit"
+              className="login-submit"
+              disabled={loading}
+            >
+              {loading
+                ? "Please wait..."
+                : mode === "login"
+                  ? "Enter SHE"
+                  : "Create Account"}
+              {!loading && <span>↗</span>}
             </button>
           </form>
 
@@ -197,14 +242,20 @@ function Login({ onLogin }) {
             {mode === "login" ? (
               <>
                 Don't have an account?
-                <button onClick={() => changeMode("signup")}>
+                <button
+                  type="button"
+                  onClick={() => changeMode("signup")}
+                >
                   Create one
                 </button>
               </>
             ) : (
               <>
                 Already have an account?
-                <button onClick={() => changeMode("login")}>
+                <button
+                  type="button"
+                  onClick={() => changeMode("login")}
+                >
                   Log in
                 </button>
               </>
