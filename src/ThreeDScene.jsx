@@ -1,11 +1,13 @@
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 function ThreeDScene() {
+  const [status, setStatus] = useState("Loading lotus…");
   const containerRef = useRef(null);
+  const canvasRef = useRef(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -29,13 +31,21 @@ function ThreeDScene() {
       100
     );
 
-    camera.position.set(0, 0, 7);
+    camera.position.set(0, 2.3, 3.0);
+    camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvasRef.current,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      setStatus("The glass lotus requires WebGL.");
+      return;
+    }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
     renderer.setSize(
@@ -52,7 +62,7 @@ function ThreeDScene() {
     renderer.domElement.style.touchAction = "none";
     renderer.domElement.style.cursor = "grab";
 
-    container.appendChild(renderer.domElement);
+
 
     // ENVIRONMENT REFLECTIONS FOR THE GLASS MATERIAL
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -103,18 +113,14 @@ function ThreeDScene() {
         const model = gltf.scene;
 
         // CENTER THE MODEL
-        const bounds = new THREE.Box3().setFromObject(model);
+        const bounds = new THREE.Box3().setFromObject(model, true);
         const center = bounds.getCenter(new THREE.Vector3());
         const size = bounds.getSize(new THREE.Vector3());
 
-        model.position.set(-center.x, -center.y, -center.z);
-
-        // NORMALIZE THE MODEL SIZE
         const maxDimension = Math.max(size.x, size.y, size.z);
-
-       if (maxDimension > 0) {
-  model.scale.setScalar(2.6 / maxDimension);
-}
+        const scale = maxDimension > 0 ? 2.6 / maxDimension : 1;
+        model.scale.setScalar(scale);
+        model.position.copy(center).multiplyScalar(-scale);
 
         // APPLY THE GLASS FINISH
         model.traverse((child) => {
@@ -143,7 +149,7 @@ function ThreeDScene() {
 
               metalness: 0.12,
               roughness: 0.1,
-              transmission: 0.7,
+              transmission: 0,
               thickness: 1.2,
               ior: 1.48,
 
@@ -177,9 +183,11 @@ function ThreeDScene() {
         modelGroup = new THREE.Group();
         modelGroup.add(model);
         scene.add(modelGroup);
+        setStatus("");
       },
       undefined,
       (error) => {
+        if (!isDisposed) setStatus("The glass lotus could not be loaded.");
         console.error("LOTUS MODEL FAILED TO LOAD:", error);
       }
     );
@@ -301,13 +309,14 @@ function ThreeDScene() {
       environmentMap.dispose();
       renderer.dispose();
 
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
+
     };
   }, []);
 
-  return <div className="three-scene" ref={containerRef} />;
+  return <div className="three-scene" ref={containerRef}>
+    <canvas ref={canvasRef} aria-label="Rotating glass lotus" />
+    {status && <span role="status">{status}</span>}
+  </div>;
 }
 
 export default ThreeDScene;

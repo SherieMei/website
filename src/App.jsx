@@ -1,8 +1,10 @@
-import { useState, useRef } from "react";
+import { lazy, Suspense, useState, useRef } from "react";
 import "./RapunzelTheme.css";
 import Garden from "./Garden";
 import Login from "./Login";
 import LanternSky from "./LanternSky";
+
+const ThreeDScene = lazy(() => import("./ThreeDScene"));
 
 const panels = {
   garden: {
@@ -197,6 +199,12 @@ const toggleMusic = async () => {
                 <button className="gold-button" onClick={() => navigate("garden")}>Open my journal <span>↗</span></button>
                 <button className="song" onClick={toggleMusic} aria-pressed={isMusicPlaying}>{isMusicPlaying ? "Ⅱ  Pause" : "♫  Play"} I See the Light</button>
               </div>
+              <figure className="lotus-showcase">
+                <Suspense fallback={<div className="three-scene"><span role="status">Loading lotus…</span></div>}>
+                  <ThreeDScene />
+                </Suspense>
+                <figcaption>Glass lotus <span>Drag to rotate</span></figcaption>
+              </figure>
               <figure className="valley-film">
                 <video controls playsInline preload="metadata" poster="/valley/tower.webp" aria-label="A twilight journey through Rapunzel’s valley" src="/valley/tower.mp4" />
                 <figcaption><span>The valley at dusk</span><i>Motion study</i></figcaption>

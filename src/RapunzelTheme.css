@@ -9,36 +9,18 @@ button, a { touch-action: manipulation }
 button { cursor: pointer; color: inherit; background: none; border: 0 }
 button:disabled { cursor: default; opacity: .45 }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #b27924; outline-offset: 3px }
-h1,h2,h3,.wordmark,.monet-logo,.tower-caption p,.valley-film figcaption { font-family: "Baskerville", Georgia, serif; font-weight: 400 }
+h1,h2,h3,.monet-logo,.valley-film figcaption { font-family: "Baskerville", Georgia, serif; font-weight: 400 }
 h1,h2,h3,figure { margin: 0 }
 em { font-weight: 400; color: #a15b73 }
-.eyebrow,.panel-eyebrow,.garden-kicker,.login-field label,.kingdom-footer,.book-binding small { font: 600 .68rem/1.6 Arial,sans-serif; letter-spacing: .19em; text-transform: uppercase }
-.login-page { display: grid; grid-template-columns: 54% 46%; min-height: 100svh; background: var(--paper) }
-.tower-view { position: relative; isolation: isolate; overflow: hidden; background: #40364a url('/valley/tower.webp') 62% center/cover }
-.tower-view::before { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#21192fec,transparent 43%) }
-.tower-view::after { content:""; position:absolute; inset:22px; border:1px solid #edce984a; pointer-events:none }
-.tower-caption { position:absolute; left:9%; bottom:8%; color:#fff8ea }
-.tower-caption .eyebrow,.book-binding .eyebrow,.kingdom .eyebrow,.panel-eyebrow { color:var(--gold) }
-.tower-caption p { font-size:clamp(2.9rem,5.6vw,6.3rem); line-height:.96; margin:.2em 0 0 }
-.tower-caption em,.home-copy em,.kingdom .content-scene em,.book-binding em { color:#f3cc8a }
-.login-content { padding:clamp(35px,6vw,100px); align-self:center; width:min(100%,680px); margin:auto }
-.wordmark,.monet-logo { font-size:2rem; letter-spacing:-.06em }
-.wordmark span,.monet-logo span { color:#b28039; margin-right:.18em }
-.login-card { margin-top:clamp(28px,5vh,64px) }
-.login-card .eyebrow { color:#855b34 }
-.login-card h1 { font-size:clamp(3rem,4.5vw,5.8rem); line-height:1.02; letter-spacing:-.055em }
-.login-description { margin:1rem 0 2rem; line-height:1.6;color:#645963 }
-.login-field,label { display:grid; gap:.45rem }
-.login-field { margin:1rem 0 }
-input:not([type=checkbox]),textarea { border:1px solid #cbbcae; background:#fffcf5; border-radius:5px; padding:.78rem .9rem; color:var(--plum); width:100%; min-width:0 }
-.password-wrapper { display:flex; position:relative }
-.password-wrapper input { padding-right:4rem }
-.show-password { position:absolute; right:.4rem; height:100%; font-size:.8rem }
-.login-submit,.gold-button,.garden-action { padding:.86rem 1.3rem; border-radius:5px; background:var(--plum); color:#fff6e4; font-weight:600 }
-.login-submit { width:100%; display:flex; justify-content:space-between; margin-top:1.4rem }
-.login-switch { text-align:center; font-size:.88rem; margin-top:1.3rem }
-.login-switch button,.song { text-decoration:underline; text-underline-offset:.32em }
-.login-message { color:#873d51 }
+.eyebrow,.panel-eyebrow,.garden-kicker,.kingdom-footer,.book-binding small { font: 600 .68rem/1.6 Arial,sans-serif; letter-spacing: .19em; text-transform: uppercase }
+.book-binding .eyebrow,.kingdom .eyebrow,.panel-eyebrow { color:var(--gold) }
+.home-copy em,.kingdom .content-scene em,.book-binding em { color:#f3cc8a }
+.monet-logo { font-size:2rem; letter-spacing:-.06em }
+.monet-logo span { color:#b28039; margin-right:.18em }
+.kingdom label { display:grid; gap:.45rem }
+.kingdom input:not([type=checkbox]),.kingdom textarea { border:1px solid #cbbcae; background:#fffcf5; border-radius:5px; padding:.78rem .9rem; color:var(--plum); width:100%; min-width:0 }
+.gold-button,.garden-action { padding:.86rem 1.3rem; border-radius:5px; background:var(--plum); color:#fff6e4; font-weight:600 }
+.song { text-decoration:underline; text-underline-offset:.32em }
 .kingdom { isolation:isolate; position:relative; min-height:100svh; display:flex; flex-direction:column; color:#faf2e4; background:radial-gradient(ellipse at 80% 60%,#503750,#2c243d 55%,#221e31); padding:0 clamp(18px,5vw,92px) }
 .kingdom main,.kingdom-footer,.monet-header { width:min(100%,1360px); margin-inline:auto; position:relative }
 .monet-header,.kingdom-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid #e3c8934d; min-height:80px }
@@ -56,6 +38,14 @@ input:not([type=checkbox]),textarea { border:1px solid #cbbcae; background:#fffc
 .home-copy > p:not(.eyebrow),.content-scene p:not(.panel-eyebrow) { font-size:1rem; line-height:1.7; max-width:42em; color:#e2d5dd }
 .gold-button { color:#382a38; background:#f1ce95; margin:1rem 0; display:inline-flex; gap:1.6rem }
 .song { display:block; color:#e8cfaf; font-size:.85rem; padding:.45rem 0 }
+.lotus-showcase { min-width:0; padding:1rem; border:1px solid #c29d696e; border-radius:45% 45% 8px 8px; background:radial-gradient(ellipse at center,#795b80,#3d304c 62%,transparent 78%) }
+.lotus-showcase .three-scene { position:relative; height:clamp(245px,35vw,430px); display:grid; place-items:center }
+.lotus-showcase .three-scene:has([role=status]), .lotus-showcase .three-scene:empty { background:url("/models/lotus-preview.webp") center / auto 63% no-repeat }
+.three-scene canvas { position:absolute; inset:0 }
+.three-scene [role=status] { position:absolute; bottom:0; z-index:1; color:#f6deaf }
+.lotus-showcase figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:.5rem; font:1.35rem Georgia,serif }
+.lotus-showcase figcaption span { font: .8rem Arial,sans-serif; color:#e8cfaf }
+.tower-home .valley-film { grid-column:1/-1; width:min(860px,100%); justify-self:center }
 .valley-film { padding:8px; border:1px solid #c29d696e; border-radius:100px 100px 5px 5px; background:#292333; box-shadow:0 24px 60px #16101d68; overflow:hidden }
 .valley-film video { width:100%; display:block; aspect-ratio:1.55; object-fit:cover; border-radius:93px 93px 2px 2px; background:#271f31 }
 .valley-film figcaption { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:1rem .8rem .6rem; font-size:1.2rem }
@@ -74,7 +64,6 @@ input:not([type=checkbox]),textarea { border:1px solid #cbbcae; background:#fffc
 .kingdom-contact .single-panel { border-radius:7rem 7rem 0 0; background-position:bottom }
 .kingdom-office { background:radial-gradient(at 60% 30%,#5d3850,#302337 75%) }
 .lantern-sky { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1; perspective:900px; container-type:size }
-.tower-view .lantern-sky { z-index:0 }
 .lantern-anchor { position:absolute; width:26px; height:38px; transform-style:preserve-3d; transform:scale(var(--size)); top:100%; animation:rise var(--duration) linear var(--delay) infinite }
 .lantern-anchor::before { content:""; position:absolute; inset:-32px; background:radial-gradient(ellipse,#ffc36f6b,transparent 67%) }
 .lantern-volume { transform-style:preserve-3d; transform:rotateX(-14deg) rotateY(24deg); width:26px; height:38px; animation:turn 21s linear var(--delay) infinite }
@@ -128,13 +117,6 @@ progress { width:100%; accent-color:#65734e }
 .page-turn { display:flex; align-items:center; justify-content:space-between; padding:1rem clamp(16px,3vw,40px); border-top:1px solid var(--edge); font-size:.82rem; background:#f6eddc }
 .garden-status { grid-column:1/-1; color:#dccdc3; font-size:.83rem; text-align:right; margin-bottom:0 }
 @media(max-width:780px) {
- .login-page { grid-template-columns:1fr }
- .tower-view { min-height:31svh; background-position:center 37% }
- .tower-view::after { inset:12px }
- .tower-caption { bottom:16%;left:7% }
- .tower-caption p { font-size:2.7rem }
- .login-content { padding:28px 7% 45px }
- .login-card { margin-top:18px }
  .monet-header { min-height:65px }
  .menu-toggle { display:block; margin-left:auto; font-size:1.4rem }
  .monet-nav { display:none; position:absolute; top:100%; left:0; right:0; background:#33273e; padding:1rem; border:1px solid #917a65 }

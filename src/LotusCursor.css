@@ -3,10 +3,7 @@
    SHE — LOTUS CURSOR
 ===================================== */
 
-html,
-body,
-.website,
-.website * {
+.login-page, .login-page * {
   cursor: none !important;
 }
 
@@ -117,10 +114,7 @@ body,
 
 /* Don't use custom cursor on touch devices */
 @media (hover: none), (pointer: coarse) {
-  html,
-  body,
-  .website,
-  .website * {
+  .login-page, .login-page * {
     cursor: auto !important;
   }
 

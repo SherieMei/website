@@ -1,6 +1,7 @@
 
 import { useState } from "react";
-import LanternSky from "./LanternSky";
+import "./Login.css";
+import LotusCursor from "./LotusCursor";
 
 function Login({ onLogin }) {
   const [mode, setMode] = useState("login");
@@ -11,6 +12,7 @@ function Login({ onLogin }) {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
 
+  const [soundOn, setSoundOn] = useState(false);
   const handleSubmit = (e) => {
     e.preventDefault();
     setMessage("");
@@ -70,16 +72,46 @@ function Login({ onLogin }) {
 
   return (
     <div className="login-page">
-      {/* YouTube cinematic background */}
+      <LotusCursor />
+      <video
+        className="login-video"
+        src="/login/background.mp4"
+        poster="/login/poster.jpg"
+        autoPlay
+        muted={!soundOn}
+        loop
+        playsInline
+        disablePictureInPicture
+        disableRemotePlayback
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      <button
+        className="sound-toggle"
+        type="button"
+        onClick={() => setSoundOn(previous => !previous)}
+        aria-label={soundOn ? "Mute sound" : "Turn sound on"}
+        title={soundOn ? "Mute sound" : "Turn sound on"}
+      >
+        {soundOn ? "🔊" : "🔇"}
+      </button>
 
-<aside className="tower-view" aria-label="Rapunzel's tower overlooking the valley at dusk">
-        <LanternSky />
-        <div className="tower-caption"><span className="eyebrow">Rapunzel’s valley</span><p>Beyond the <em>tower.</em></p></div>
-      </aside>
+      <div className="water-orb water-orb-one"></div>
+      <div className="water-orb water-orb-two"></div>
+      <div className="water-orb water-orb-three"></div>
+
       <div className="login-content">
-        <div className="wordmark"><span aria-hidden="true">☼</span> SHE.</div>
+        <div className="login-brand">
+          <span className="login-logo">SHE<span>.</span></span>
+          <p>THE FLOATING GARDEN</p>
+        </div>
+
         <div className="login-card">
-          <p className="eyebrow">The tower journal</p>
+          <div className="login-card-top">
+            <span className="login-eyebrow">A LITTLE SPACE TO CREATE</span>
+            <span className="login-flower">✿</span>
+          </div>
+
           <h1>
             {mode === "login" ? (
               <>Welcome <em>back.</em></>
@@ -90,8 +122,8 @@ function Login({ onLogin }) {
 
           <p className="login-description">
             {mode === "login"
-              ? "Your journal is waiting by the tower window."
-              : "Make a place for your stories in Rapunzel’s valley."}
+              ? "Come back to your little world of creativity."
+              : "Make an account and let your creativity bloom."}
           </p>
 
           <form onSubmit={handleSubmit}>
@@ -180,7 +212,9 @@ function Login({ onLogin }) {
           </div>
         </div>
 
-
+        <p className="login-footer">
+          A WORLD OF YOUR OWN <span>✧</span> MADE WITH IMAGINATION
+        </p>
       </div>
     </div>
   );
