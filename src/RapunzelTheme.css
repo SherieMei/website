@@ -103,10 +103,11 @@ em { font-weight: 400; color: #a15b73 }
 .garden-options button,.garden-task button { border:1px solid #b6a29d; background:#fffbf2; border-radius:1rem; padding:.38rem .7rem; font-size:.8rem }
 .garden-options [aria-pressed=true] { outline:2px solid #614263; outline-offset:1px }
 .garden-options .garden-swatch { width:24px; height:24px; background:var(--swatch) }
-.garden-task-form,.garden-task,.garden-task label { display:flex; align-items:center; gap:.6rem }
+.garden-task,.garden-task label { display:flex; align-items:center; gap:.6rem }
 .garden-task { justify-content:space-between; border-bottom:1px dashed #9eab95 }
 .garden-task label { min-width:0 }
-.garden-task-form { margin:1rem 0 }
+.garden-task-form { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:.6rem; margin:1rem 0 }
+.garden-task-form .garden-action { display:grid; place-items:center; padding-block:0 }
 progress { width:100%; accent-color:#65734e }
 .leaf-entry { color:var(--ink); background:linear-gradient(var(--angle),var(--petal),transparent 68%),repeating-linear-gradient(var(--angle),transparent 0 var(--space),#cab79340 calc(var(--space) + 1px)),#fff9e9 }
 .printed-flowers { height:85px; position:relative; overflow:hidden; color:var(--ink); opacity:.6 }

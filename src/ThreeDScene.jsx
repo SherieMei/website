@@ -54,7 +54,7 @@ function ThreeDScene() {
     );
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 0.86;
 
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
@@ -70,22 +70,23 @@ function ThreeDScene() {
     const environmentMap = pmremGenerator.fromScene(roomEnvironment);
 
     scene.environment = environmentMap.texture;
+    scene.environmentIntensity = 0.65;
 
     roomEnvironment.dispose();
     pmremGenerator.dispose();
 
     // SOFT LIGHTING FOR THE LOTUS ONLY
-    scene.add(new THREE.AmbientLight(0xeaf5f1, 1.8));
+    scene.add(new THREE.AmbientLight(0xffc9df, 0.55));
 
-    const mainLight = new THREE.DirectionalLight(0xfff0dc, 3.0);
+    const mainLight = new THREE.DirectionalLight(0xffe5ef, 1.75);
     mainLight.position.set(-3, 6, 5);
     scene.add(mainLight);
 
-    const fillLight = new THREE.DirectionalLight(0xd9d0f0, 1.5);
+    const fillLight = new THREE.DirectionalLight(0xdc8eca, 0.8);
     fillLight.position.set(4, 1, 4);
     scene.add(fillLight);
 
-    const backLight = new THREE.DirectionalLight(0xc6eee6, 2.0);
+    const backLight = new THREE.DirectionalLight(0xffb7cf, 1.35);
     backLight.position.set(0, 3, -5);
     scene.add(backLight);
 
@@ -119,67 +120,50 @@ function ThreeDScene() {
 
         const maxDimension = Math.max(size.x, size.y, size.z);
         const scale = maxDimension > 0 ? 2.6 / maxDimension : 1;
-        model.scale.setScalar(scale);
-        model.position.copy(center).multiplyScalar(-scale);
+        const rose = new THREE.Color("#b72c65");
+        const pink = new THREE.Color("#e979a3");
+        const blush = new THREE.Color("#ffd1e1");
+        const position = new THREE.Vector3();
+        const tint = new THREE.Color();
 
         // APPLY THE GLASS FINISH
         model.traverse((child) => {
           if (!child.isMesh) return;
 
-          const originalMaterials = Array.isArray(child.material)
-            ? child.material
-            : [child.material];
-
-          const glassMaterials = originalMaterials.map((original) => {
-            const material = new THREE.MeshPhysicalMaterial({
-              map: original.map || null,
-              normalMap: original.normalMap || null,
-              roughnessMap: original.roughnessMap || null,
-              metalnessMap: original.metalnessMap || null,
-              aoMap: original.aoMap || null,
-              emissiveMap: original.emissiveMap || null,
-              alphaMap: original.alphaMap || null,
-
-              color: original.color
-                ? original.color.clone().lerp(
-                    new THREE.Color("#e8c7ef"),
-                    0.55
-                  )
-                : new THREE.Color("#e8c7ef"),
-
-              metalness: 0.12,
-              roughness: 0.1,
-              transmission: 0,
-              thickness: 1.2,
-              ior: 1.48,
-
-              clearcoat: 1,
-              clearcoatRoughness: 0.04,
-
-              iridescence: 1,
-              iridescenceIOR: 1.35,
-              iridescenceThicknessRange: [180, 600],
-
-              side: original.side,
-              vertexColors: original.vertexColors,
-            });
-
-            if (original.emissive) {
-              material.emissive.copy(original.emissive);
-              material.emissiveIntensity = 0.12;
-            }
-
-            return material;
+          const vertices = child.geometry.getAttribute("position");
+          const colors = new Uint8Array(vertices.count * 3);
+          for (let i = 0; i < vertices.count; i++) {
+            position.fromBufferAttribute(vertices, i).applyMatrix4(child.matrixWorld);
+            const radius = Math.hypot(
+              (position.x - center.x) / (size.x / 2),
+              (position.z - center.z) / (size.z / 2)
+            );
+            const height = (position.y - bounds.min.y) / size.y;
+            const fade = THREE.MathUtils.smoothstep(radius * 0.8 + height * 0.35, 0.14, 0.91);
+            if (fade < 0.5) tint.lerpColors(rose, pink, fade * 2);
+            else tint.lerpColors(pink, blush, fade * 2 - 1);
+            colors[i * 3] = Math.round(tint.r * 255);
+            colors[i * 3 + 1] = Math.round(tint.g * 255);
+            colors[i * 3 + 2] = Math.round(tint.b * 255);
+          }
+          child.geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3, true));
+          child.material = new THREE.MeshPhysicalMaterial({
+            vertexColors: true,
+            metalness: 0.04,
+            roughness: 0.18,
+            ior: 1.5,
+            clearcoat: 1,
+            clearcoatRoughness: 0.13,
+            iridescence: 0.09,
+            side: THREE.DoubleSide,
           });
-
-          child.material = Array.isArray(child.material)
-            ? glassMaterials
-            : glassMaterials[0];
 
           child.castShadow = true;
           child.receiveShadow = true;
         });
 
+        model.scale.setScalar(scale);
+        model.position.copy(center).multiplyScalar(-scale);
         modelGroup = new THREE.Group();
         modelGroup.add(model);
         scene.add(modelGroup);
